@@ -541,8 +541,8 @@ El módulo principal cumple la doble función de tarjeta electrónica y chasis e
 Con ambas placas soldadas, se realizó el ensamble mecánico y eléctrico del robot:
 
 *   **Unión entre placas:** La barra de sensores se fija al módulo principal mediante dos largueros impresos en 3D (PLA rojo) atornillados a los barrenos de montaje, manteniendo la barra adelantada respecto al eje de las ruedas para anticipar las curvas.
-*   **Tracción:** Dos motores con caja reductora sujetos a la placa con cinchos, con llantas de alto agarre en cada extremo.
-*   **Turbina de succión:** Motor brushless montado sobre un soporte impreso en 3D, colocado sobre la abertura central de la placa.
+*   **Tracción:** Dos motores tipo Mabuchi 180 modificados con un arreglo de engranes, sujetos a la placa con cinchos y con llantas de alto agarre en cada extremo (ver sección 6.4).
+*   **Turbina de succión:** Turbina centrífuga impresa en 3D con un motor brushless, colocada sobre la abertura central de la placa (ver sección 6.5).
 *   **Electrónica soldada:** ESP32-C6 Super Mini, los cuatro BTN9960LV, los capacitores electrolíticos de 220 µF / 35 V, el módulo regulador step-down y el conector de batería.
 *   **Barra de sensores:** Multiplexor 74HC4067 soldado y tira de pines en J1 para la conexión con el módulo principal.
 
@@ -553,3 +553,72 @@ Con ambas placas soldadas, se realizó el ensamble mecánico y eléctrico del ro
 
 ![Robot ensamblado - vista en perspectiva](img/siguelineas/fotos_placas/Imagen5.jpg){ width="800" }
 *Figura 6.3.2: Vista en perspectiva del robot ensamblado, donde se aprecian los motores con caja reductora, el soporte de la turbina y la electrónica de potencia soldada.*
+
+<br><br>
+
+### 6.4. Sistema de Tracción: Motores Mabuchi 180 Modificados
+
+Para la tracción se utilizó un par de **motores tipo Mabuchi 180 modificados con un arreglo de engranes**, adquiridos en la tienda mexicana especializada en robótica de competencia **Ingeniero Maker** ([Par de motores tipo Mabuchi con arreglo de engranes para seguidor de línea](https://www.ingenieromaker.com/product-page/par-de-motores-tipo-mabuchi-com-arreglo-de-engranes-para-seguidor-de-l%C3%ADnea)).
+
+*   **Modificación para mayor torque:** El motor 180 por sí solo gira a muchas revoluciones pero entrega poco par. Por eso, en lugar de acoplar la llanta directamente al eje, se usa una reducción de engranes externa: un **piñón de latón** montado en el eje del motor mueve un **engrane plástico de mayor diámetro** que está unido a la llanta. Esta reducción baja la velocidad de salida y aumenta el torque disponible para acelerar, frenar y salir de las curvas.
+*   **Especificaciones del fabricante:** Operan a 6 V, con una velocidad de 3,500 rpm a ese voltaje, una corriente nominal de 800 mA y hasta 1.8 A a plena carga. El kit incluye el rin y una llanta de hule de alta resistencia.
+*   **Soporte:** Cada motor trae una placa de montaje que sostiene el eje de la llanta y mantiene alineados el piñón y el engrane.
+
+![Motor Mabuchi 180 con arreglo de engranes - vista superior](img/siguelineas/fotos_placas/Imagen6.jpg){ width="500" }
+*Figura 6.4.1: Vista superior del motor Mabuchi 180 modificado. Se aprecia el piñón de latón en el eje del motor transmitiendo el movimiento al engrane blanco unido a la llanta, y los cinchos que sujetan el motor a la placa.*
+
+<br><br>
+
+![Motor Mabuchi 180 - vista frontal](img/siguelineas/fotos_placas/Imagen7.jpg){ width="400" }
+*Figura 6.4.2: Vista frontal del conjunto motor–llanta, mostrando la placa de montaje del motor y la llanta de hule.*
+
+<br><br>
+
+#### 6.4.1. Posicionamiento de los Motores (Referencia de Diseño)
+
+Para definir cómo y dónde colocar los motores en el módulo principal, nos inspiramos en la placa **LFLotus** de Ingeniero Maker. En esa placa los motores no se atornillan, sino que se **sujetan directamente a la PCB con cinchos** que pasan a través de ranuras en los extremos laterales de la tarjeta. Replicamos esa misma idea en nuestro diseño: en los extremos del módulo principal se dejaron los pads y ranuras necesarios para que cada motor quede apretado con cinchos. Esto tiene varias ventajas:
+
+*   **Ligereza:** No se necesitan soportes metálicos ni tornillería extra.
+*   **Montaje rápido:** Cambiar un motor dañado en competencia solo requiere cortar y volver a poner los cinchos.
+*   **Centro de masa bajo:** El motor queda pegado al plano de la placa, cerca de la pista.
+
+![Placa LFLotus de Ingeniero Maker](img/siguelineas/fotos_placas/Imagen8.jpg){ width="800" }
+*Figura 6.4.3: Placa LFLotus de Ingeniero Maker, usada como referencia para el posicionamiento y sujeción de los motores con cinchos (imagen: Ingeniero Maker).*
+
+<br><br>
+
+### 6.5. Turbina Centrífuga Impresa en 3D
+
+La turbina de succión que genera el *downforce* (sección 5.8) se fabricó completamente con **impresión 3D**. Las piezas se prepararon en el laminador **Bambu Studio** para una impresora **Bambu Lab A1 mini** con boquilla de 0.6 mm y altura de capa de 0.3 mm. El ensamble se compone de:
+
+*   **Impulsor centrífugo:** Rueda con álabes que, al girar, expulsa el aire hacia los lados y genera la zona de baja presión debajo del robot.
+*   **Base con abertura:** Anillo que se atornilla a la placa sobre el hueco central y canaliza el aire hacia el impulsor.
+*   **Soporte en cruz:** Pieza superior donde se atornilla el motor brushless que mueve el impulsor.
+*   **Cuatro separadores hexagonales:** Columnas que unen la base con el soporte en cruz y dejan el espacio para el impulsor.
+
+![Turbina en Bambu Studio](img/siguelineas/fotos_placas/Imagen9.jpg){ width="800" }
+*Figura 6.5.1: Piezas de la turbina centrífuga preparadas en Bambu Studio: separadores, impulsor, base con abertura y soporte en cruz para el motor.*
+
+<br><br>
+
+![Turbina montada](img/siguelineas/fotos_placas/Imagen10.jpg){ width="400" }
+*Figura 6.5.2: Turbina centrífuga impresa en PLA rojo y montada sobre el módulo principal con su motor brushless.*
+
+<br><br>
+
+### 6.6. Componente Faltante: Módulo de Arranque Remoto
+
+El único componente que no se pudo integrar fue el **módulo de arranque remoto**. En competencias oficiales de siguelíneas, el robot no se enciende con un botón, sino que el juez le da la orden de arranque con un control infrarrojo. Para esto se usan dos dispositivos de Ingeniero Maker:
+
+*   **[Remote Robot Trigger](https://www.ingenieromaker.com/product-page/remote-robot-trigger):** Módulo receptor infrarrojo muy pequeño que va montado en el robot. Tiene cuatro pines (5V, GND, GO y RDY): el pin **RDY** indica que el robot está listo y el pin **GO** pasa a nivel alto cuando el juez da la orden de arrancar. El código del robot solo tiene que esperar ese cambio en el pin GO para empezar a correr.
+*   **[Control de Juez para competencias de robótica](https://www.ingenieromaker.com/product-page/control-de-juez-para-competencias-de-rob%C3%B3tica):** Control remoto infrarrojo con tres botones (Reset, Ready y Go) con el que el juez manda las órdenes al módulo del robot.
+
+Al momento de armar el robot, el módulo de arranque estaba **agotado en todas las tiendas especializadas en siguelíneas**, por lo que no se pudo soldar a la placa. Sin embargo, **no es un componente esencial** para el funcionamiento: como el ESP32-C6 tiene Bluetooth integrado, el arranque del carrito se puede activar de forma inalámbrica por Bluetooth, además del botón de arranque S1 de la placa. El módulo podrá agregarse más adelante sin modificar la PCB.
+
+![Remote Robot Trigger](img/siguelineas/fotos_placas/Imagen11.jpg){ width="500" }
+*Figura 6.6.1: Módulo Remote Robot Trigger de Ingeniero Maker, comparado con una moneda para mostrar su tamaño (imagen: Ingeniero Maker).*
+
+<br><br>
+
+![Control de Juez](img/siguelineas/fotos_placas/Imagen12.jpg){ width="500" }
+*Figura 6.6.2: Control de juez infrarrojo para competencias de robótica de Ingeniero Maker (imagen: Ingeniero Maker).*

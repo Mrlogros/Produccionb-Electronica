@@ -1,0 +1,1897 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del diseño, simulación, fabricación y soldadura de circuitos impresos, y del proyecto robot siguelíneas.">
+      
+      
+        <meta name="author" content="Carlos Alberto Vázquez Peraza y Luis Ernesto Tamez Velásquez">
+      
+      
+      
+        <link rel="prev" href="../altium/">
+      
+      
+        <link rel="next" href="../siguelineas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../material/developer-board">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Técnicas de Soldadura - Producción Electrónica - Bitácora de Diseño de PCB</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Montserrat";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tecnicas-de-soldadura" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Producción Electrónica - Bitácora de Diseño de PCB" class="md-header__button md-logo" aria-label="Producción Electrónica - Bitácora de Diseño de PCB" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Producción Electrónica - Bitácora de Diseño de PCB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Técnicas de Soldadura
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Mrlogros/Produccionb-Electronica" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mrlogros/Produccionb-Electronica
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../diseno-kicad/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Diseño de Placa (KiCad)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mods-ce/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Manufactura CAM (Mods CE)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../monofab/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operación Monofab SRM-20
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../multisim/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Simulación (Multisim)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../altium/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Diseño Avanzado (Altium)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Técnicas de Soldadura
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../siguelineas/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Proyecto Siguelíneas
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../recursos/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Referencias
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Producción Electrónica - Bitácora de Diseño de PCB" class="md-nav__button md-logo" aria-label="Producción Electrónica - Bitácora de Diseño de PCB" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    Producción Electrónica - Bitácora de Diseño de PCB
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Mrlogros/Produccionb-Electronica" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mrlogros/Produccionb-Electronica
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diseno-kicad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseño de Placa (KiCad)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mods-ce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manufactura CAM (Mods CE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monofab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operación Monofab SRM-20
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multisim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulación (Multisim)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../altium/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diseño Avanzado (Altium)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Técnicas de Soldadura
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Técnicas de Soldadura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-recomendaciones-de-seguridad-y-espacio-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Recomendaciones de Seguridad y Espacio de Trabajo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Recomendaciones de Seguridad y Espacio de Trabajo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-cubrebocas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Cubrebocas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-lugar-bien-ventilado-y-extractor-de-humo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Lugar Bien Ventilado y Extractor de Humo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-tapete-para-soldar-y-orden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Tapete para Soldar y Orden
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-herramientas-y-materiales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Herramientas y Materiales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Herramientas y Materiales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-pinzas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Pinzas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-pasta-de-estano-soldadura-en-crema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Pasta de Estaño (Soldadura en Crema)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-flux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Flux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-accesorios-malla-desoldadora-brocha-y-soldadura-en-alambre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Accesorios: Malla Desoldadora, Brocha y Soldadura en Alambre
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4. Accesorios: Malla Desoldadora, Brocha y Soldadura en Alambre">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#como-usar-la-malla-desoldadora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo Usar la Malla Desoldadora
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-limpieza-alcohol-isopropilico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Limpieza: Alcohol Isopropílico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-estacion-de-soldadura-y-cuidado-de-la-punta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Estación de Soldadura y Cuidado de la Punta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Estación de Soldadura y Cuidado de la Punta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-estacion-de-soldadura-yihua-902d-iv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Estación de Soldadura YIHUA 902D IV
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-puntas-del-cautin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Puntas del Cautín
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-base-del-cautin-esponja-y-fibra-metalica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Base del Cautín: Esponja y Fibra Metálica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-regenerador-de-puntas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Regenerador de Puntas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-lo-que-no-se-debe-hacer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Lo que NO se Debe Hacer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-fundamentos-como-hacer-una-buena-soldadura-through-hole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Fundamentos: Cómo Hacer una Buena Soldadura (Through-Hole)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Fundamentos: Cómo Hacer una Buena Soldadura (Through-Hole)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-pasos-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Pasos Básicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-como-identificar-una-buena-soldadura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Cómo Identificar una Buena Soldadura
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-protocolo-de-soldadura-smd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Protocolo de Soldadura SMD
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Protocolo de Soldadura SMD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-paso-1-sacar-solo-el-componente-que-se-va-a-soldar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Paso 1: Sacar Solo el Componente que se va a Soldar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-paso-2-verificar-el-esquematico-y-el-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Paso 2: Verificar el Esquemático y el PCB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-paso-3-revisar-la-orientacion-del-componente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Paso 3: Revisar la Orientación del Componente
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3. Paso 3: Revisar la Orientación del Componente">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-1-led-smd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 1: LED SMD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-2-capacitores-electroliticos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 2: Capacitores Electrolíticos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprobar-la-polaridad-con-el-multimetro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobar la Polaridad con el Multímetro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#donde-consultar-datasheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dónde Consultar Datasheets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-paso-4-aplicar-flux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Paso 4: Aplicar Flux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-paso-5-estanar-un-pad-y-fijar-el-componente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Paso 5: Estañar un Pad y Fijar el Componente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-paso-6-soldar-el-otro-lado-y-corregir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Paso 6: Soldar el Otro Lado y Corregir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-paso-7-limpiar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7. Paso 7: Limpiar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-consejos-adicionales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8. Consejos Adicionales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-videos-de-demostracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Videos de Demostración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Videos de Demostración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-explicacion-del-protocolo-soldando-un-capacitor-electrolitico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Explicación del Protocolo: Soldando un Capacitor Electrolítico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-demostracion-1-sensores-qre1113-en-la-barra-de-sensores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Demostración 1: Sensores QRE1113 en la Barra de Sensores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-demostracion-2-resistencias-0402-en-la-barra-de-sensores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Demostración 2: Resistencias 0402 en la Barra de Sensores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-demostracion-3-resistencias-0402-en-la-barra-de-sensores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Demostración 3: Resistencias 0402 en la Barra de Sensores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../siguelineas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto Siguelíneas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="tecnicas-de-soldadura">Técnicas de Soldadura</h1>
+<p>En esta sección se documenta todo lo necesario para soldar los componentes de nuestras placas: las recomendaciones de seguridad, cómo preparar el espacio de trabajo y las herramientas y materiales que utilizamos para armar el robot siguelíneas.</p>
+<hr />
+<h2 id="1-recomendaciones-de-seguridad-y-espacio-de-trabajo">1. Recomendaciones de Seguridad y Espacio de Trabajo</h2>
+<p>Soldar implica trabajar con temperaturas superiores a los 180 °C, con humos que se desprenden del flux al calentarse y, en el caso de las aleaciones con plomo, con metales que no deben inhalarse ni ingerirse. Por eso, antes de empezar, es importante preparar el lugar y protegerse.</p>
+<div class="admonition danger">
+<p class="admonition-title">Equipo de Protección Personal (EPP)</p>
+<ul>
+<li><strong>Usar siempre cubrebocas</strong> (de preferencia uno con válvula y filtro para humos, como el de la Figura 1.1) para no respirar los vapores del flux.</li>
+<li><strong>Lavarse las manos</strong> al terminar, sobre todo si se usa soldadura con plomo (Sn63Pb37), y no comer ni beber mientras se suelda.</li>
+<li><strong>No tocar la punta del cautín</strong> ni los componentes recién soldados; pueden seguir calientes varios segundos.</li>
+</ul>
+</div>
+<h3 id="11-cubrebocas">1.1. Cubrebocas</h3>
+<p>El humo que sale al soldar proviene principalmente de la resina del flux al evaporarse. Aunque parezca poco, respirarlo de forma constante irrita las vías respiratorias, por lo que siempre es recomendable usar un cubrebocas.</p>
+<p><img alt="Cubrebocas con válvula" src="../img/soldadura/Imagen1.jpg" width="300" />
+<em>Figura 1.1: Cubrebocas con válvula de exhalación, recomendado para protegerse de los humos de soldadura.</em></p>
+<p><br><br></p>
+<h3 id="12-lugar-bien-ventilado-y-extractor-de-humo">1.2. Lugar Bien Ventilado y Extractor de Humo</h3>
+<p>Lo ideal es soldar en un lugar bien ventilado, con ventanas abiertas o flujo de aire. Si, como en mi caso, se suelda dentro de un cuarto, es muy recomendable usar un <strong>extractor de humo con filtro</strong>. Este aparato tiene un ventilador que jala el humo hacia un filtro de carbón activado, el cual atrapa las partículas antes de que lleguen a la cara.</p>
+<p>Una opción muy accesible es el extractor de la marca <strong>YIHUA</strong>, que se puede conseguir por AliExpress (<a href="https://es.aliexpress.com/item/1005010519255402.html">link del extractor</a>). El modelo de la imagen además incluye dos brazos flexibles con caimanes que sirven como "tercera mano" para sostener la placa mientras se suelda, y trae filtros de repuesto.</p>
+<p><img alt="Extractor de humo YIHUA" src="../img/soldadura/Imagen3.jpg" width="450" />
+<em>Figura 1.2: Extractor de humo YIHUA con filtro de carbón activado y brazos de sujeción.</em></p>
+<p><br><br></p>
+<p>En mi espacio de trabajo uso el <strong>YIHUA 948D-Q I</strong>. Lo coloco justo enfrente del área donde sueldo, del lado contrario a mi cara, de forma que el humo se vaya directo al filtro y no pase por donde respiro.</p>
+<p><img alt="Extractor YIHUA 948D-Q I en mi espacio de trabajo" src="../img/soldadura/Imagen15.jpg" width="350" />
+<em>Figura 1.2.1: Extractor YIHUA 948D-Q I posicionado frente al tapete para absorber el humo antes de que llegue a la cara.</em></p>
+<p><br><br></p>
+<h3 id="13-tapete-para-soldar-y-orden">1.3. Tapete para Soldar y Orden</h3>
+<p>Si es posible, conviene adquirir un <strong>tapete de silicón para soldar</strong> (<a href="https://es.aliexpress.com/item/1005011859450083.html">link del tapete</a>). Sus ventajas son:</p>
+<ul>
+<li><strong>Resiste el calor:</strong> Protege la mesa de quemaduras del cautín, de gotas de estaño y de la pistola de calor.</li>
+<li><strong>Mantiene el orden:</strong> Tiene compartimentos y divisiones para acomodar tornillos, componentes y herramientas, así no se mezclan ni se pierden.</li>
+<li><strong>Zonas magnéticas:</strong> Algunos tapetes tienen partes magnéticas que evitan que los componentes pequeños (como resistencias SMD o tornillos) rueden y se pierdan.</li>
+</ul>
+<p>Mantener el área ordenada es tan importante como la técnica: los componentes SMD de nuestras placas son tan pequeños que un componente perdido puede detener todo el armado.</p>
+<p><img alt="Tapete de silicón para soldar" src="../img/soldadura/Imagen2.jpg" width="450" />
+<em>Figura 1.3: Tapete de silicón con compartimentos para organizar herramientas y componentes.</em></p>
+<p><br><br></p>
+<p><img alt="Mi espacio de trabajo listo para soldar" src="../img/soldadura/Imagen12.jpg" width="700" />
+<em>Figura 1.3.1: Mi espacio de trabajo listo para soldar: tapete de silicón limpio, pistola de calor en su lugar y el extractor de humo a un lado.</em></p>
+<p><br><br></p>
+<hr />
+<h2 id="2-herramientas-y-materiales">2. Herramientas y Materiales</h2>
+<h3 id="21-pinzas">2.1. Pinzas</h3>
+<p>Unas buenas pinzas son indispensables para soldar componentes de montaje superficial (SMD). Lo más importante es que <strong>las puntas cierren bien y queden alineadas</strong>; si no cierran parejo, el componente se resbala o sale disparado.</p>
+<p>En mi caso utilizo pinzas de <strong>punta curva (tipo B)</strong>. Gracias a su curvatura permiten tomar los componentes más chicos de forma sencilla y con buen agarre, y la mano queda fuera del área que se está soldando, por lo que se ve mejor el pad.</p>
+<ul>
+<li><strong>Pinzas Mechanic Aax-17</strong> (<a href="https://es.aliexpress.com/item/1005007694303419.html">link</a>): Pinzas de acero inoxidable con punta curva y extra fina, resistentes a la corrosión y al calor. Vienen en un estuche metálico que protege las puntas.</li>
+<li><strong>Pinzas de punta curva fina</strong> (<a href="https://es.aliexpress.com/item/1005008543922738.html">link</a>): Pinzas con mango moleteado que da un agarre firme, ideales para colocar resistencias y capacitores SMD pequeños.</li>
+<li><strong>Pinzas largas de punta doblada:</strong> Útiles para untar la pasta de estaño y para sujetar componentes más grandes.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pinzas Mechanic Aax-17</th>
+<th style="text-align: center;">Estuche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Pinzas Mechanic Aax-17" src="../img/soldadura/Imagen4.jpg" width="250" /></td>
+<td style="text-align: center;"><img alt="Estuche de las pinzas" src="../img/soldadura/Imagen5.jpg" width="250" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 2.1.1: Pinzas de punta curva Mechanic Aax-17 y su estuche metálico.</em></p>
+<p><br><br></p>
+<p><img alt="Pinzas de punta curva fina" src="../img/soldadura/Imagen6.jpg" width="600" />
+<em>Figura 2.1.2: Pinzas de punta curva fina con mango moleteado para componentes SMD.</em></p>
+<p><br><br></p>
+<h3 id="22-pasta-de-estano-soldadura-en-crema">2.2. Pasta de Estaño (Soldadura en Crema)</h3>
+<p>Para soldar los componentes SMD de las placas se eligió <strong>pasta de estaño</strong>, que tiene una consistencia parecida a una crema. Está formada por pequeñas esferas de aleación metálica mezcladas con flux. Se unta sobre los pads con ayuda de una pinza o un palillo, se coloca el componente encima y al calentarla (con cautín o con pistola de calor) las esferas se funden y forman la unión.</p>
+<p>La pasta que utilizamos es la <strong>Mechanic XGSP50</strong> (<a href="https://es.aliexpress.com/item/1005002679927893.html">link</a>), con las siguientes características impresas en el envase:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Característica</th>
+<th style="text-align: left;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Aleación</strong></td>
+<td style="text-align: left;">Sn63Pb37 (63 % estaño, 37 % plomo)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Punto de fusión</strong></td>
+<td style="text-align: left;">183 °C</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tamaño de partícula</strong></td>
+<td style="text-align: left;">Tipo 3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Contenido</strong></td>
+<td style="text-align: left;">42 g</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Almacenamiento</strong></td>
+<td style="text-align: left;">A baja temperatura</td>
+</tr>
+</tbody>
+</table>
+<p>La aleación Sn63Pb37 es <strong>eutéctica</strong>, lo que significa que pasa de sólido a líquido de golpe a una sola temperatura (183 °C), sin una etapa pastosa intermedia. Esto hace que la soldadura sea más fácil de trabajar y que las uniones queden brillantes y firmes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Cuidado con el plomo</p>
+<p>Esta pasta contiene plomo. Hay que lavarse bien las manos al terminar, no comer mientras se suelda y guardar el frasco cerrado (de preferencia en un lugar fresco, como indica el envase).</p>
+</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Pinza y pasta de estaño</th>
+<th style="text-align: center;">Frasco de pasta Mechanic XGSP50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Pinza y pasta de estaño" src="../img/soldadura/Imagen7.jpg" width="250" /></td>
+<td style="text-align: center;"><img alt="Pasta de estaño Mechanic" src="../img/soldadura/Imagen8.jpg" width="250" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 2.2.1: Pinza larga de punta doblada usada para untar la pasta, y frasco de pasta de estaño Mechanic XGSP50 (Sn63Pb37).</em></p>
+<p><br><br></p>
+<h3 id="23-flux">2.3. Flux</h3>
+<p>El <strong>flux</strong> es un compuesto químico que limpia la superficie del cobre y de las terminales al calentarse: elimina la capa de óxido y ayuda a que el estaño fluya y "moje" bien el pad. Sin flux, el estaño forma bolitas y no se adhiere.</p>
+<p>Se eligió un flux semilíquido (tipo gel) <strong>XINHUI GY RMA-223-ASM</strong> (<a href="https://es.aliexpress.com/item/1005012720942999.html">link</a>), libre de plomo y de halógenos (cumple RoHS). Para dosificarlo se pasó a una <strong>jeringa con aguja</strong>, lo que permite aplicar solo la cantidad necesaria en cada pad, optimizando su uso y evitando poner de más (el exceso de flux deja residuos pegajosos que después hay que limpiar).</p>
+<p><img alt="Flux en jeringa y frasco" src="../img/soldadura/Imagen9.jpg" width="350" />
+<em>Figura 2.3.1: Flux RMA-223-ASM libre de plomo y halógenos, dosificado en jeringa para un uso preciso.</em></p>
+<p><br><br></p>
+<h3 id="24-accesorios-malla-desoldadora-brocha-y-soldadura-en-alambre">2.4. Accesorios: Malla Desoldadora, Brocha y Soldadura en Alambre</h3>
+<p>Junto con el kit de flux vienen dos accesorios muy útiles:</p>
+<ul>
+<li><strong>Malla desoldadora (tira de cobre trenzado):</strong> Sirve para <strong>quitar estaño</strong> cuando hay exceso o cuando se forma un puente (unión no deseada) entre dos pines, algo muy común en integrados con pines muy juntos como el multiplexor 74HC4067. Se coloca la malla sobre el estaño sobrante y se presiona con la punta del cautín; el cobre absorbe el estaño por capilaridad.</li>
+<li><strong>Brocha:</strong> Sirve para <strong>limpiar</strong> los residuos de flux de la placa una vez soldada, junto con alcohol isopropílico.</li>
+</ul>
+<p>Además se tiene a la mano un <strong>cepillo de dientes</strong> (para tallar los residuos más difíciles) y un tubo de <strong>soldadura en alambre de estaño/plomo</strong> para los componentes de agujero pasante (THT), como las tiras de pines y los conectores.</p>
+<p><img alt="Accesorios de soldadura" src="../img/soldadura/Imagen10.jpg" width="400" />
+<em>Figura 2.4.1: De izquierda a derecha: cepillo de dientes, soldadura en alambre, brocha para limpiar flux y malla desoldadora de cobre trenzado.</em></p>
+<p><br><br></p>
+<h4 id="como-usar-la-malla-desoldadora">Cómo Usar la Malla Desoldadora</h4>
+<p>La malla que utilizo es una <strong>Wick CP-2515</strong> de <strong>2.5 mm de ancho</strong> y 1.5 m de largo, de bajo residuo y libre de plomo (RoHS). Para usarla correctamente:</p>
+<ol>
+<li><strong>Elegir una punta del ancho de la malla.</strong> Si la punta es muy pequeña no calienta la malla lo suficiente; si es muy grande puede calentar y dañar las uniones vecinas. Lo ideal es una punta de cincel del mismo ancho que la malla.</li>
+<li><strong>Agregar un poco de flux</strong> sobre el estaño que se quiere retirar (la malla trae flux, pero se agota rápido).</li>
+<li><strong>Colocar la malla sobre el estaño</strong> y presionar encima con la punta del cautín durante 2 a 3 segundos. El estaño se funde y el cobre lo absorbe por capilaridad.</li>
+<li><strong>Retirar la malla y el cautín al mismo tiempo</strong>, sin arrastrar, para que la malla no se quede pegada a la placa.</li>
+<li><strong>Cortar la parte usada.</strong> La sección que ya absorbió estaño se pone plateada y ya no sirve; se corta con unas pinzas para la siguiente vez.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Malla desoldadora Wick CP-2515</th>
+<th style="text-align: center;">Tamaño correcto de la punta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Malla desoldadora" src="../img/soldadura/Imagen39.jpg" width="250" /></td>
+<td style="text-align: center;"><img alt="Tamaño de la punta respecto a la malla" src="../img/soldadura/Imagen38.jpg" width="350" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 2.4.2: Malla desoldadora de 2.5 mm de ancho; se observa la punta ya usada con estaño absorbido (izquierda). Comparación del tamaño de la punta del cautín respecto al ancho de la malla (derecha).</em></p>
+<p><br><br></p>
+<h3 id="25-limpieza-alcohol-isopropilico">2.5. Limpieza: Alcohol Isopropílico</h3>
+<p>Una vez soldada la pieza, es muy importante <strong>limpiar la placa</strong> para quitar los residuos de flux. Estos residuos pueden ser pegajosos, atraer polvo y, con el tiempo, generar corrosión o pequeñas fugas de corriente entre pistas.</p>
+<p>Para esto se usan dos productos de <strong>Steren</strong>:</p>
+<ul>
+<li><strong>Alcohol isopropílico (LIM-ALH-LS):</strong> En atomizador; se aplica sobre la placa y se talla con la brocha o el cepillo. Se evapora rápido y no deja residuos.</li>
+<li><strong>Limpiador en aerosol (LIM-ALH):</strong> Para limpieza general de la placa y superficies.</li>
+</ul>
+<p>Son un poco caros, pero rinden mucho: el limpiador en aerosol lo he tenido por <strong>2 años</strong>.</p>
+<p><img alt="Productos de limpieza Steren" src="../img/soldadura/Imagen11.jpg" width="400" />
+<em>Figura 2.5.1: Limpiador en aerosol y alcohol isopropílico de Steren para limpiar la placa después de soldar.</em></p>
+<p><br><br></p>
+<hr />
+<h2 id="3-estacion-de-soldadura-y-cuidado-de-la-punta">3. Estación de Soldadura y Cuidado de la Punta</h2>
+<h3 id="31-estacion-de-soldadura-yihua-902d-iv">3.1. Estación de Soldadura YIHUA 902D IV</h3>
+<p>Afortunadamente cuento con una <strong>estación de soldadura YIHUA 902D IV</strong>, que es un equipo "2 en 1":</p>
+<ul>
+<li><strong>Cautín (lado <em>Soldering</em>):</strong> Con control digital de temperatura. En la foto se ve trabajando a <strong>361 °C</strong>, una temperatura adecuada para la soldadura Sn63Pb37 (que funde a 183 °C).</li>
+<li><strong>Pistola de calor (lado <em>SMD Rework</em>):</strong> Modelo R108Y. Sopla aire caliente a temperatura controlada y es la herramienta principal para soldar y desoldar componentes SMD con pasta de estaño. La perilla central regula el flujo de aire (1 a 8).</li>
+<li><strong>Memorias CH1, CH2 y CH3:</strong> Botones para guardar temperaturas predefinidas en cada herramienta y cambiar rápido entre ellas.</li>
+</ul>
+<p><img alt="Estación YIHUA 902D IV" src="../img/soldadura/Imagen13.jpg" width="550" />
+<em>Figura 3.1.1: Estación de soldadura YIHUA 902D IV con pistola de calor R108Y (izquierda) y cautín ajustado a 361 °C (derecha).</em></p>
+<p><br><br></p>
+<h3 id="32-puntas-del-cautin">3.2. Puntas del Cautín</h3>
+<p>La estación utiliza puntas como las de la Figura 3.2.1 (tipo T12). En este tipo de puntas, el elemento calefactor y el sensor de temperatura van integrados dentro de la misma punta, por lo que <strong>se calientan muy rápido</strong> y el tiempo de espera es mínimo. Además, recuperan la temperatura casi al instante después de cada unión. A mi parecer son las mejores.</p>
+<p>Existen diferentes formas de punta: cónicas finas para componentes SMD pequeños, de cincel (planas) para pads grandes o conectores, y de bisel para arrastrar soldadura sobre varios pines.</p>
+<p><img alt="Puntas tipo T12" src="../img/soldadura/Imagen14.jpg" width="400" />
+<em>Figura 3.2.1: Juego de puntas tipo T12 con diferentes formas para cada tipo de trabajo.</em></p>
+<p><br><br></p>
+<h3 id="33-base-del-cautin-esponja-y-fibra-metalica">3.3. Base del Cautín: Esponja y Fibra Metálica</h3>
+<p>La base del cautín incluye dos elementos para limpiar la punta mientras se trabaja:</p>
+<ul>
+<li><strong>Esponja de celulosa:</strong> Se usa <strong>húmeda, no empapada</strong>. Al pasar la punta caliente por la esponja se retiran los restos de estaño y flux quemado.</li>
+<li><strong>Fibra metálica (de latón):</strong> Limpia la punta sin enfriarla, a diferencia de la esponja húmeda, que provoca un pequeño choque térmico. Es la opción más recomendable para el uso continuo.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Base del cautín con esponja y fibra metálica</th>
+<th style="text-align: center;">Limpiador de fibra metálica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Base del cautín" src="../img/soldadura/Imagen16.jpg" width="250" /></td>
+<td style="text-align: center;"><img alt="Limpiador de fibra de latón" src="../img/soldadura/Imagen17.jpg" width="250" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 3.3.1: Base del cautín con esponja de celulosa y fibra metálica (izquierda) y un limpiador de fibra de latón independiente (derecha).</em></p>
+<p><br><br></p>
+<h3 id="34-regenerador-de-puntas">3.4. Regenerador de Puntas</h3>
+<p>Otro artículo muy útil es el <strong>regenerador de puntas</strong> (también llamado <em>tip tinner</em>). Yo no cuento con uno, pero lo he utilizado y la verdad es de mucha utilidad y muy accesible. Es una pasta que combina estaño con un agente limpiador; sirve para recuperar puntas que se pusieron <strong>negras u oxidadas</strong>, que ya no aceptan el estaño.</p>
+<p><strong>Cómo usarlo:</strong></p>
+<ol>
+<li>Calentar la punta entre 300 y 360 °C.</li>
+<li>Introducir la punta en la pasta y frotarla girándola unos 3 segundos.</li>
+<li>Limpiar la punta en la esponja húmeda o en la fibra metálica.</li>
+<li>Repetir si es necesario, hasta que la punta quede brillante y plateada.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Regenerador de puntas (antes y después)</th>
+<th style="text-align: center;">Pasos para regenerar la punta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Regenerador de puntas" src="../img/soldadura/Imagen18.jpg" width="300" /></td>
+<td style="text-align: center;"><img alt="Pasos de regeneración" src="../img/soldadura/Imagen19.jpg" width="300" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 3.4.1: Regenerador de puntas y el procedimiento para recuperar una punta oxidada.</em></p>
+<p><br><br></p>
+<h3 id="35-lo-que-no-se-debe-hacer">3.5. Lo que NO se Debe Hacer</h3>
+<div class="admonition failure">
+<p class="admonition-title">No meter el cautín en el frasco de flux</p>
+<p>Es un error muy común sumergir la punta del cautín directamente en el frasco de flux. No se debe hacer por varias razones:</p>
+<ul>
+<li><strong>Se contamina el flux:</strong> La punta arrastra restos de estaño, óxido y suciedad que se quedan en el frasco y arruinan todo el flux.</li>
+<li><strong>El flux se quema:</strong> A más de 300 °C el flux se carboniza al instante. Genera mucho humo y deja una costra negra en la punta en lugar de limpiarla.</li>
+<li><strong>Se desperdicia:</strong> El calor degrada el flux que rodea la punta aunque no se use.</li>
+</ul>
+<p><strong>Lo correcto:</strong> Aplicar el flux <strong>sobre el pad o el componente</strong> (con la jeringa) y después calentar con el cautín o la pistola de calor.</p>
+</div>
+<p><strong>Otros consejos importantes:</strong></p>
+<ul>
+<li><strong>No llevar el estaño "cargado" en la punta hasta la unión.</strong> El flux del estaño se evapora en el camino y la unión queda fría y opaca. Lo correcto es calentar el pad y la terminal, y acercar el estaño a la unión.</li>
+<li><strong>No subir la temperatura de más.</strong> Una temperatura excesiva oxida rápido la punta, quema el flux antes de que actúe y puede despegar los pads de cobre de la placa.</li>
+<li><strong>No dejar la punta sucia ni seca al guardar el cautín.</strong> Antes de apagarlo hay que dejarle una capa de estaño en la punta; esto la protege de la oxidación.</li>
+<li><strong>No limar ni lijar la punta.</strong> Las puntas tienen un recubrimiento de hierro que, si se raspa, hace que la punta se desgaste en poco tiempo.</li>
+<li><strong>No hacer palanca ni presionar fuerte con la punta.</strong> El calor es lo que suelda, no la presión; presionar solo daña la punta y los pads.</li>
+<li><strong>No soplar la unión para enfriarla</strong> ni mover el componente mientras el estaño se solidifica, porque se forma una unión fría.</li>
+</ul>
+<p><br><br></p>
+<hr />
+<h2 id="4-fundamentos-como-hacer-una-buena-soldadura-through-hole">4. Fundamentos: Cómo Hacer una Buena Soldadura (Through-Hole)</h2>
+<p>Antes de pasar a los componentes SMD, es importante dominar la técnica básica con componentes de <strong>agujero pasante (through-hole, THT)</strong>, como las tiras de pines y los conectores de nuestras placas. Los componentes SMD se sueldan de forma diferente (con pasta de estaño y aire caliente), pero los fundamentos son los mismos: <strong>calentar bien las dos superficies, usar la cantidad justa de estaño y dejar enfriar sin mover nada.</strong></p>
+<h3 id="41-pasos-basicos">4.1. Pasos Básicos</h3>
+<ol>
+<li><strong>Calentar el pad y la terminal:</strong> Apoyar la punta del cautín de forma que toque al mismo tiempo el pad de cobre y la terminal del componente, durante 2 a 3 segundos.</li>
+<li><strong>Añadir el estaño:</strong> Acercar el alambre de soldadura al punto de unión (del lado contrario a la punta), no directamente al cautín. El estaño debe fundirse por el calor del pad y la terminal.</li>
+<li><strong>Seguir calentando:</strong> Mantener la punta 1 a 2 segundos más para que el estaño se distribuya y "moje" todo el pad. Después retirar primero el estaño y luego el cautín.</li>
+<li><strong>Dejar enfriar:</strong> No soplar ni mover el componente hasta que el estaño se solidifique.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Posición del cautín y el estaño</th>
+<th style="text-align: center;">Pasos básicos para soldar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Posición correcta" src="../img/soldadura/Imagen22.jpg" width="250" /></td>
+<td style="text-align: center;"><img alt="Pasos básicos" src="../img/soldadura/Imagen21.jpg" width="300" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 4.1.1: Posición correcta del cautín (tocando pad y terminal) y del alambre de soldadura, junto con los cuatro pasos básicos.</em></p>
+<p><br><br></p>
+<h3 id="42-como-identificar-una-buena-soldadura">4.2. Cómo Identificar una Buena Soldadura</h3>
+<p>Una buena unión tiene forma de <strong>volcán o cono pequeño</strong>, con superficie <strong>brillante y lisa</strong>, que cubre todo el pad y sube por la terminal. Los defectos más comunes son:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Defecto</th>
+<th style="text-align: left;">Cómo se ve</th>
+<th style="text-align: left;">Causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Exceso de estaño</strong></td>
+<td style="text-align: left;">Una bola grande que tapa la terminal</td>
+<td style="text-align: left;">Se aplicó demasiado alambre</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Falta de estaño</strong></td>
+<td style="text-align: left;">El pad no queda cubierto por completo</td>
+<td style="text-align: left;">Se retiró el estaño demasiado pronto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unión fría</strong></td>
+<td style="text-align: left;">Opaca, granulada, sin adherirse bien</td>
+<td style="text-align: left;">El pad no se calentó lo suficiente o se movió al enfriar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Exceso de calor</strong></td>
+<td style="text-align: left;">Pad oscuro, flux quemado, pad despegado</td>
+<td style="text-align: left;">Demasiada temperatura o tiempo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Puente (corto)</strong></td>
+<td style="text-align: left;">El estaño une dos pads vecinos</td>
+<td style="text-align: left;">Exceso de estaño; se corrige con la malla desoldadora</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Cómo soldar y defectos comunes" src="../img/soldadura/Imagen20.jpg" width="400" />
+<em>Figura 4.2.1: Procedimiento de soldadura through-hole y comparación entre una unión perfecta y los defectos más comunes.</em></p>
+<p><br><br></p>
+<hr />
+<h2 id="5-protocolo-de-soldadura-smd">5. Protocolo de Soldadura SMD</h2>
+<p>Los componentes de montaje superficial (SMD) no atraviesan la placa: se apoyan directamente sobre los pads de cobre. Son mucho más pequeños, por lo que la técnica cambia, pero los fundamentos de la sección 4 siguen aplicando. A continuación se describe el protocolo que yo sigo para soldar cada componente de las placas del siguelíneas.</p>
+<p><img alt="Placas listas para soldar" src="../img/soldadura/Imagen23.jpg" width="700" />
+<em>Figura 5.1: Barra de sensores y módulo principal sobre el tapete, listos para comenzar a soldar.</em></p>
+<p><br><br></p>
+<h3 id="51-paso-1-sacar-solo-el-componente-que-se-va-a-soldar">5.1. Paso 1: Sacar Solo el Componente que se va a Soldar</h3>
+<p>Saco <strong>única y exclusivamente</strong> el componente que voy a soldar. Muchos componentes SMD tienen el mismo tamaño y el mismo aspecto aunque tengan valores diferentes: por ejemplo, una resistencia de 330 Ω y una de 4.7 kΩ en encapsulado 0402, o capacitores de 100 nF, 470 nF y 10 µF, que además <strong>no traen ningún valor impreso</strong>. Si se sacan varios a la vez es muy fácil confundirlos. Por eso es indispensable trabajar en un lugar ordenado y abrir una bolsa o tira de componentes a la vez.</p>
+<h3 id="52-paso-2-verificar-el-esquematico-y-el-pcb">5.2. Paso 2: Verificar el Esquemático y el PCB</h3>
+<p>Antes de soldar, reviso el <strong>esquemático</strong> y el <strong>PCB</strong> en Altium para confirmar qué componente va en cada huella y con qué valor. Por ejemplo, en la barra de sensores las resistencias impares (R1, R3, R5…) son de 330 Ω para los LED emisores y las pares (R2, R4, R6…) son de 4.7 kΩ para los fototransistores. Si se intercambian, el sensor no funciona.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Esquemático del módulo principal</th>
+<th style="text-align: center;">PCB del módulo principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Esquemático módulo principal" src="../img/soldadura/Imagen25.jpg" width="350" /></td>
+<td style="text-align: center;"><img alt="PCB módulo principal" src="../img/soldadura/Imagen26.jpg" width="350" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 5.2.1: Esquemático y PCB del módulo principal en Altium. Al pasar el cursor sobre un componente, Altium muestra su designador, su valor y su huella (en este caso, C6 de 220 µF).</em></p>
+<p><br><br></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Esquemático de la barra de sensores</th>
+<th style="text-align: center;">PCB de la barra de sensores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Esquemático barra de sensores" src="../img/soldadura/Imagen28.jpg" width="350" /></td>
+<td style="text-align: center;"><img alt="PCB barra de sensores" src="../img/soldadura/Imagen27.jpg" width="350" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 5.2.2: Esquemático y PCB de la barra de sensores, usados para verificar la posición y el valor de cada resistencia y sensor.</em></p>
+<p><br><br></p>
+<h3 id="53-paso-3-revisar-la-orientacion-del-componente">5.3. Paso 3: Revisar la Orientación del Componente</h3>
+<div class="admonition danger">
+<p class="admonition-title">Revisar la orientación es obligatorio</p>
+<p>Muchos componentes tienen <strong>polaridad u orientación</strong>: sensores, circuitos integrados, diodos, LED y capacitores electrolíticos. Si se sueldan al revés pueden provocar un <strong>corto circuito</strong>, dañarse o simplemente no funcionar.</p>
+</div>
+<p>Tanto la huella en la placa como el componente físico tienen una <strong>marca</strong> que indica cómo se debe colocar. En el caso de los sensores QRE1113 de la barra:</p>
+<ul>
+<li><strong>En la huella:</strong> Hay una <strong>bolita blanca</strong> en la serigrafía junto al pad del pin 1.</li>
+<li><strong>En el componente físico:</strong> El encapsulado tiene un pequeño <strong>chaflán</strong> (esquina recortada) que señala el pin 1.</li>
+</ul>
+<p>Al soldar, el chaflán del sensor debe quedar del mismo lado que la bolita blanca de la huella.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Marca de orientación en la huella</th>
+<th style="text-align: center;">Pin 1 en el datasheet (chaflán)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Bolita blanca en la huella" src="../img/soldadura/Imagen29.jpg" width="250" /></td>
+<td style="text-align: center;"><img alt="Datasheet QRE1113" src="../img/soldadura/Imagen30.jpg" width="350" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 5.3.1: Bolita blanca de la serigrafía que marca el pin 1 en la huella de U16 (izquierda) y el diagrama del datasheet del QRE1113GR, donde se observa el chaflán junto al pin 1 (derecha).</em></p>
+<p><br><br></p>
+<p>También se puede verificar la orientación en el <strong>modelo 3D de la placa en Altium</strong> (vista 3D con la tecla <code>3</code>), donde el chaflán del modelo debe coincidir con la marca de la huella. Aun así, <strong>es mejor ir a la segura y revisar el datasheet</strong> del fabricante, porque el modelo 3D puede estar mal colocado si la librería tiene un error.</p>
+<p><img alt="Vista 3D de U16 en Altium" src="../img/soldadura/Imagen31.jpg" width="400" />
+<em>Figura 5.3.2: Modelo 3D del sensor U16 en Altium. El chaflán del encapsulado (esquina inferior izquierda) coincide con la bolita de la serigrafía que marca el pin 1.</em></p>
+<p><br><br></p>
+<p><strong>Marcas de orientación más comunes:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Componente</th>
+<th style="text-align: left;">Marca en el componente</th>
+<th style="text-align: left;">Marca en la huella</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Circuito integrado (SOIC, TSSOP)</strong></td>
+<td style="text-align: left;">Punto grabado o muesca en un extremo</td>
+<td style="text-align: left;">Punto o línea junto al pin 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sensor QRE1113</strong></td>
+<td style="text-align: left;">Chaflán en una esquina</td>
+<td style="text-align: left;">Bolita blanca junto al pin 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Diodo / LED SMD</strong></td>
+<td style="text-align: left;">Línea en el cátodo (o marca verde en LED)</td>
+<td style="text-align: left;">Línea o símbolo en el lado del cátodo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Capacitor electrolítico</strong></td>
+<td style="text-align: left;">Franja negra en el lado negativo (−)</td>
+<td style="text-align: left;">Media luna sombreada o signo "+"</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Capacitor cerámico / resistencia</strong></td>
+<td style="text-align: left;">No tienen polaridad</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ejemplo-1-led-smd">Ejemplo 1: LED SMD</h4>
+<p>Los LED solo encienden cuando la corriente circula del <strong>ánodo (+)</strong> al <strong>cátodo (−)</strong>. Si se sueldan al revés simplemente no encienden. En el componente, el cátodo se identifica con una <strong>marca verde</strong> (o una línea) en el cuerpo, y en la huella de la PCB con una <strong>línea en la serigrafía</strong> junto al pad del cátodo, como la que se ve junto a DS1 y DS2 en el módulo principal.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Marca del cátodo en LED SMD</th>
+<th style="text-align: center;">Huellas de DS1 y DS2 en Altium</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Polaridad de LED SMD" src="../img/soldadura/Imagen36.jpg" width="380" /></td>
+<td style="text-align: center;"><img alt="LED DS1 y DS2 en Altium" src="../img/soldadura/Imagen32.jpg" width="280" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 5.3.3: Marcas del cátodo en distintos encapsulados de LED SMD (izquierda) y huellas de los LED DS1 y DS2 en el módulo principal, con la línea de serigrafía que indica el lado del cátodo (derecha).</em></p>
+<p><br><br></p>
+<h4 id="ejemplo-2-capacitores-electroliticos">Ejemplo 2: Capacitores Electrolíticos</h4>
+<p>Los capacitores electrolíticos, como los de <strong>220 µF / 35 V</strong> del módulo principal, son <strong>polarizados</strong> y es en los que más cuidado hay que tener:</p>
+<ul>
+<li><strong>En el componente:</strong> El lado <strong>negativo (−)</strong> se marca con una franja de color en el cuerpo (en los SMD, la parte superior de la tapa tiene media luna oscura del lado negativo).</li>
+<li><strong>En la huella:</strong> La serigrafía indica la polaridad con un signo <strong>"+"</strong> o con una zona sombreada. Hay que revisar en la huella de Altium y en el datasheet cuál de los dos lados marca, porque la convención cambia entre librerías.</li>
+<li><strong>¿Qué pasa si se pone al revés?</strong> El dieléctrico interno se degrada, el capacitor se <strong>calienta</strong>, se <strong>infla</strong> y puede llegar a <strong>reventar</strong> o tener fugas de electrolito, sobre todo con los 12 V de la batería del robot. Además, el circuito pierde el filtrado y los drivers de los motores quedan expuestos a picos de voltaje.</li>
+</ul>
+<h4 id="comprobar-la-polaridad-con-el-multimetro">Comprobar la Polaridad con el Multímetro</h4>
+<p>Si hay duda sobre la orientación de un LED o un diodo, se puede comprobar <strong>antes y después de soldar</strong> con el multímetro en la <strong>función de diodo/continuidad</strong> (en mi caso, un multímetro DT9205A+):</p>
+<ol>
+<li><strong>Verificar que el multímetro funcione:</strong> Al unir las puntas, la pantalla marca un valor cercano a cero (<strong>.001</strong>) y suena el zumbador; con las puntas separadas marca <strong>"1."</strong>, que significa circuito abierto.</li>
+<li><strong>Medir el LED:</strong> Se coloca la punta <strong>roja en el ánodo</strong> y la <strong>negra en el cátodo</strong>. Si está bien orientado, el LED <strong>enciende ligeramente</strong> y el multímetro muestra su voltaje de encendido. Si se invierten las puntas, no enciende y la pantalla marca "1.".</li>
+</ol>
+<p>En la Figura 5.3.5 se comprueba el LED DS1 ya soldado en el módulo principal: al colocar las puntas en la orientación correcta, el LED enciende en azul.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Puntas unidas: continuidad</th>
+<th style="text-align: center;">Puntas separadas: circuito abierto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="Multímetro marcando continuidad" src="../img/soldadura/Imagen34.jpg" width="250" /></td>
+<td style="text-align: center;"><img alt="Multímetro marcando circuito abierto" src="../img/soldadura/Imagen35.jpg" width="250" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figura 5.3.4: Multímetro DT9205A+ en la función de diodo/continuidad. Con las puntas unidas marca .001 (continuidad) y con las puntas separadas marca "1." (circuito abierto).</em></p>
+<p><br><br></p>
+<p><img alt="Prueba del LED DS1 con el multímetro" src="../img/soldadura/Imagen33.jpg" width="350" />
+<em>Figura 5.3.5: Comprobación del LED DS1 en el módulo principal con el multímetro en modo diodo: con la punta roja en el ánodo y la negra en el cátodo, el LED enciende, confirmando que se soldó con la orientación correcta.</em></p>
+<p><br><br></p>
+<h4 id="donde-consultar-datasheets">Dónde Consultar Datasheets</h4>
+<p>El <strong>datasheet</strong> es el documento oficial del fabricante con las dimensiones, el pinout, la marca del pin 1 y la temperatura máxima de soldadura de cada componente. Algunos sitios confiables para descargarlos son:</p>
+<ul>
+<li><strong><a href="https://www.mouser.mx">Mouser</a></strong> y <strong><a href="https://www.digikey.com.mx">Digi-Key</a></strong>: Distribuidores oficiales; cada componente tiene su datasheet en la página del producto.</li>
+<li><strong><a href="https://www.lcsc.com">LCSC</a></strong>: Distribuidor asociado a JLCPCB, útil si las placas se mandan a fabricar ahí.</li>
+<li><strong><a href="https://octopart.com">Octopart</a></strong>: Buscador que compara distribuidores y enlaza los datasheets.</li>
+<li><strong><a href="https://www.alldatasheet.com">AllDatasheet</a></strong>: Archivo con datasheets de componentes antiguos o descontinuados.</li>
+<li><strong>Sitio del fabricante:</strong> Por ejemplo, <a href="https://www.onsemi.com">onsemi</a> para el QRE1113 (Fairchild ahora es parte de onsemi), <a href="https://www.infineon.com">Infineon</a> para el BTN9960LV y <a href="https://www.ti.com">Texas Instruments</a> para el CD74HC4067.</li>
+</ul>
+<h3 id="54-paso-4-aplicar-flux">5.4. Paso 4: Aplicar Flux</h3>
+<p>Tomo la jeringa y dosifico una <strong>pequeña cantidad de flux</strong> sobre los pads, solo lo suficiente para cubrirlos. Con poco flux basta; el exceso solo deja más residuos que limpiar.</p>
+<p><img alt="Aplicando flux con jeringa" src="../img/soldadura/Imagen24.jpg" width="400" />
+<em>Figura 5.4.1: Aplicación de flux con la jeringa sobre los pads de la barra de sensores, junto a un sensor QRE1113 ya colocado en U16.</em></p>
+<p><br><br></p>
+<h3 id="55-paso-5-estanar-un-pad-y-fijar-el-componente">5.5. Paso 5: Estañar un Pad y Fijar el Componente</h3>
+<ol>
+<li><strong>Estañar la punta y un pad:</strong> Pongo un poco de estaño en la punta del cautín y lo aplico sobre <strong>uno solo</strong> de los pads de la huella.</li>
+<li><strong>Posicionar:</strong> Con la <strong>mano izquierda</strong> tomo el componente con las pinzas y lo coloco alineado con sus pads (revisando la orientación). Con la <strong>mano derecha</strong> sostengo el cautín.</li>
+<li><strong>Fijar un lado:</strong> Toco con el cautín el pad estañado y la terminal del componente al mismo tiempo. El estaño se funde y el componente queda fijo de ese lado. Retiro el cautín sin mover las pinzas hasta que el estaño solidifique.</li>
+<li><strong>Comprobar:</strong> Con las pinzas reviso suavemente que el componente haya quedado firme.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Calma y paciencia</p>
+<p>Hay que estar tranquilo, no temblar y tener paciencia ante todo. <strong>Evitar calentar de más el pad o el componente:</strong> si se calienta demasiado tiempo, el pad de cobre se puede <strong>levantar</strong> de la placa o el componente se puede <strong>dañar</strong>. Si algo no sale, es mejor retirar el cautín, dejar enfriar unos segundos y volver a intentar.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Error real: pad levantado por exceso de calor</p>
+<p>En una de mis placas mantuve el cautín demasiado tiempo sobre un pad de la huella U5 (el ESC de la turbina) y <strong>el pad se despegó</strong> de la placa. El pad de cobre está pegado a la fibra de vidrio con un adhesivo que se debilita con el calor; si se calienta de más o se hace palanca con la punta, el cobre se levanta y puede romper la pista que lo conecta.</p>
+<p>Cuando esto pasa, la reparación es complicada: hay que raspar la máscara de la pista más cercana y unirla con un pequeño puente de alambre, o reemplazar la placa. Por eso es mejor aplicar calor en intervalos cortos y usar suficiente flux para que el estaño fluya rápido.</p>
+<p><img alt="Pad levantado por exceso de calor" src="../img/soldadura/Imagen37.jpg" width="300" /></p>
+<p><em>Figura 5.5.1: Pad de la huella U5 dañado por exceso de calor. Se compara con el pad de al lado, que quedó en buen estado.</em></p>
+</div>
+<h3 id="56-paso-6-soldar-el-otro-lado-y-corregir">5.6. Paso 6: Soldar el Otro Lado y Corregir</h3>
+<ol>
+<li><strong>Corregir la posición:</strong> Si el componente quedó chueco, se vuelve a calentar el pad ya soldado y, manteniendo el cautín, se mueve <strong>delicadamente</strong> con las pinzas hasta que quede alineado.</li>
+<li><strong>Soldar el otro lado:</strong> Una vez alineado, se sueldan las terminales restantes, tocando con el cautín el pad y la terminal y añadiendo un poco de estaño.</li>
+<li><strong>Revisar:</strong> Verificar que no haya puentes entre pines; si los hay, se retiran con la malla desoldadora y un poco de flux.</li>
+</ol>
+<h3 id="57-paso-7-limpiar">5.7. Paso 7: Limpiar</h3>
+<p>Con todas las terminales soldadas, aplico <strong>alcohol isopropílico</strong> sobre la zona, tallo con el <strong>cepillo o la brocha</strong> para disolver los residuos de flux, limpio con un <strong>paño</strong> y dejo secar. ¡Listo, el componente queda soldado!</p>
+<h3 id="58-consejos-adicionales">5.8. Consejos Adicionales</h3>
+<ul>
+<li><strong>Soldar de los componentes más bajos a los más altos:</strong> Primero resistencias, capacitores y circuitos integrados; al final conectores, tiras de pines y capacitores electrolíticos. Así los componentes altos no estorban.</li>
+<li><strong>Integrados con muchos pines (como el multiplexor 74HC4067):</strong> Se fijan primero <strong>dos pines en esquinas opuestas</strong> para que quede alineado; después se sueldan los demás. Si se forman puentes, se agrega flux y se retiran con la malla desoldadora.</li>
+<li><strong>Componentes con pad térmico debajo (como el BTN9960LV):</strong> El pad central no se alcanza con el cautín, por lo que es mejor usar <strong>pasta de estaño y la pistola de calor</strong>: se unta la pasta en los pads, se coloca el componente y se calienta con aire de forma pareja hasta que la pasta se funda.</li>
+<li><strong>Revisar con lupa o con la cámara del celular:</strong> Las uniones SMD son tan pequeñas que a simple vista es difícil detectar puentes o uniones frías.</li>
+<li><strong>Probar continuidad con el multímetro antes de energizar:</strong> Verificar que no haya corto entre VCC y GND. Esto evita dañar componentes al conectar la batería por primera vez.</li>
+</ul>
+<p><br><br></p>
+<hr />
+<h2 id="6-videos-de-demostracion">6. Videos de Demostración</h2>
+<p>En los siguientes videos se muestra el proceso de soldadura aplicando el protocolo anterior. En el primero se explica el protocolo paso a paso, y en los demás se aplica en la práctica soldando los sensores QRE1113 y las resistencias 0402 de la barra de sensores.</p>
+<h3 id="61-explicacion-del-protocolo-soldando-un-capacitor-electrolitico">6.1. Explicación del Protocolo: Soldando un Capacitor Electrolítico</h3>
+<p>En este video explico con palabras cada paso del protocolo mientras sueldo un capacitor electrolítico en el módulo principal.</p>
+<div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;max-width:360px;">
+<iframe src="https://www.youtube.com/embed/WakzYnV31ps" title="Explicación del protocolo de soldadura" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<p><br></p>
+<h3 id="62-demostracion-1-sensores-qre1113-en-la-barra-de-sensores">6.2. Demostración 1: Sensores QRE1113 en la Barra de Sensores</h3>
+<p>En este video se sueldan los sensores QRE1113 de la barra. Se muestra:</p>
+<ul>
+<li>El <strong>chaflán</strong> del encapsulado que indica el pin 1 y la <strong>marca en la PCB</strong> (bolita blanca) que indica de qué lado debe quedar.</li>
+<li>Cómo <strong>estañar la punta</strong> del cautín y la <strong>temperatura adecuada</strong> para soldar.</li>
+<li>Cómo <strong>aplicar el flux</strong> con la jeringa.</li>
+<li>Cómo <strong>limpiar</strong> la zona después de soldar.</li>
+</ul>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:800px;">
+<iframe src="https://www.youtube.com/embed/Ms96rZHcziI" title="Demostración de soldadura 1" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<p><br></p>
+<h3 id="63-demostracion-2-resistencias-0402-en-la-barra-de-sensores">6.3. Demostración 2: Resistencias 0402 en la Barra de Sensores</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:800px;">
+<iframe src="https://www.youtube.com/embed/VPBE4bHYbAw" title="Demostración de soldadura 2" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<p><br></p>
+<h3 id="64-demostracion-3-resistencias-0402-en-la-barra-de-sensores">6.4. Demostración 3: Resistencias 0402 en la Barra de Sensores</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:800px;">
+<iframe src="https://www.youtube.com/embed/_inb8aToVH4" title="Demostración de soldadura 3" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<p><br></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../altium/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Diseño Avanzado (Altium)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Diseño Avanzado (Altium)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../siguelineas/" class="md-footer__link md-footer__link--next" aria-label="Next: Proyecto Siguelíneas">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Proyecto Siguelíneas
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.footer", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/tabs-arrows.js"></script>
+      
+    
+  </body>
+</html>

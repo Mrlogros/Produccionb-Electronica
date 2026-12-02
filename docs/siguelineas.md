@@ -485,11 +485,94 @@ Para operar el motor brushless de la turbina se requiere un variador electrónic
 
 ---
 
-## 6. Fabricación y Resultados de las Placas
+## 6. Diseño Electrónico en Altium Designer
+
+Ambas placas se diseñaron en **Altium Designer**, organizadas en dos proyectos independientes dentro del mismo grupo de trabajo: `Modulo principal.PrjPcb` y `Barra sensores.PrjPcb`. Cada proyecto contiene su esquemático, su PCB, su lista de materiales (BOM) y los archivos de manufactura (CAM). A continuación se muestran los esquemáticos, el ruteo de cada capa y los modelos 3D de las dos tarjetas.
+
+### 6.1. Módulo Principal
+
+#### 6.1.1. Esquemático
+
+El esquemático del módulo principal se dividió en bloques funcionales para que fuera más fácil de leer y revisar:
+
+*   **Puente H (Motor 1 y Motor 2):** Cuatro medios puentes BTN9960LV (U1 – U4), dos por motor, cada uno con sus resistencias de 1 kΩ en las entradas INH e IN y su red de capacitores de desacoplo (470 nF, 100 nF, 10 µF y el electrolítico de 220 µF).
+*   **Etapa de potencia:** Conector de batería XT30 y módulo regulador step-down HW-613, con sus capacitores de entrada y salida.
+*   **Microcontrolador:** Módulo ESP32 Super Mini (U6) con las etiquetas de red hacia los PWM de los motores, los sensores, el botón, los LED y la turbina.
+*   **Turbina:** Conexión del ESC (U5) con su señal de control y el conector hacia el motor brushless.
+*   **Sensores:** Conector de 8 pines hacia la barra de sensores (alimentación, señal analógica multiplexada y líneas de selección S0 – S3).
+*   **Arrancador:** Conector J5 para el módulo de arranque remoto (señales RDY y GO), con sus capacitores de desacoplo.
+*   **Botón:** Pulsador S1 con resistencia R9 de 10 kΩ.
+*   **LED:** Dos LED indicadores (DS1 y DS2) con sus resistencias limitadoras de 200 Ω.
+
+![Esquemático del módulo principal](img/siguelineas/fotos_altium/Imagen1.jpg){ width="900" }
+*Figura 6.1.1: Esquemático del módulo principal en Altium Designer, organizado por bloques funcionales.*
+
+<br><br>
+
+#### 6.1.2. PCB: Capa Superior e Inferior
+
+La placa es de **dos capas**. En ambas se colocó un plano de tierra (GND) que cubre toda el área libre, lo que reduce el ruido eléctrico y ayuda a disipar el calor de los drivers de potencia. Las pistas de potencia hacia los motores son más anchas que las de señal para soportar la corriente.
+
+| Capa superior (Top Layer) | Capa inferior (Bottom Layer) |
+| :---: | :---: |
+| ![PCB módulo principal - capa superior](img/siguelineas/fotos_altium/Imagen2.jpg){ width="450" } | ![PCB módulo principal - capa inferior](img/siguelineas/fotos_altium/Imagen3.jpg){ width="450" } |
+
+*Figura 6.1.2: Ruteo del módulo principal. En la capa superior (rojo) se encuentran los componentes SMD; la huella de los BTN9960LV corresponde al encapsulado IFX-PG-HSOF-7-1-V. En la capa inferior (azul) se observa el plano de tierra y las pistas que cruzan por debajo.*
+
+<br><br>
+
+#### 6.1.3. Modelo 3D
+
+El modelo 3D permite verificar antes de fabricar que todos los componentes quepan, que no choquen entre sí y que estén bien orientados. En él se aprecian los cuatro BTN9960LV, los capacitores electrolíticos, el ESP32 Super Mini, el conector XT30, el regulador HW-613, el ESC de la turbina y la abertura central para el impulsor.
+
+![Modelo 3D del módulo principal](img/siguelineas/fotos_altium/Imagen4.jpg){ width="900" }
+*Figura 6.1.3: Modelo 3D del módulo principal con todos sus componentes colocados.*
+
+<br><br>
+
+### 6.2. Barra de Sensores
+
+#### 6.2.1. Esquemático
+
+El esquemático de la barra se divide en dos bloques:
+
+*   **Sensores:** Los 16 sensores QRE1113GR (U1 – U16). Cada uno lleva una resistencia de 330 Ω para limitar la corriente del LED emisor (resistencias impares) y una de 4.7 kΩ como carga del fototransistor (resistencias pares), cuyo nodo genera las señales Q1 – Q16.
+*   **Multiplexor:** El CD74HC4067M96 (U17) recibe las 16 señales y las entrega por una sola salida (Cin), seleccionando el canal con S0 – S3. Incluye su capacitor de desacoplo de 0.1 µF y el conector J1 de 8 pines hacia el módulo principal.
+
+![Esquemático de la barra de sensores](img/siguelineas/fotos_altium/Imagen5.jpg){ width="900" }
+*Figura 6.2.1: Esquemático de la barra de sensores con los 16 QRE1113GR y el multiplexor CD74HC4067.*
+
+<br><br>
+
+#### 6.2.2. PCB: Capa Superior e Inferior
+
+En la **capa superior** se colocaron las 32 resistencias en encapsulado 0402, el multiplexor y el conector J1. En la **capa inferior** van los 16 sensores, orientados hacia la pista. Ambas capas tienen plano de tierra.
+
+| Capa superior (Top Layer) | Capa inferior (Bottom Layer) |
+| :---: | :---: |
+| ![PCB barra - capa superior](img/siguelineas/fotos_altium/Imagen6.jpg){ width="450" } | ![PCB barra - capa inferior](img/siguelineas/fotos_altium/Imagen7.jpg){ width="450" } |
+
+*Figura 6.2.2: Ruteo de la barra de sensores. Las pistas de las 16 señales convergen desde el arreglo de sensores hacia el multiplexor U17.*
+
+<br><br>
+
+#### 6.2.3. Modelo 3D
+
+| Cara superior | Cara inferior |
+| :---: | :---: |
+| ![Modelo 3D barra - cara superior](img/siguelineas/fotos_altium/Imagen8.jpg){ width="450" } | ![Modelo 3D barra - cara inferior](img/siguelineas/fotos_altium/Imagen9.jpg){ width="450" } |
+
+*Figura 6.2.3: Modelo 3D de la barra de sensores. Cara superior con las resistencias, el multiplexor y el conector (izquierda); cara inferior con los 16 sensores QRE1113GR alineados (derecha).*
+
+<br><br>
+
+---
+
+## 7. Fabricación y Resultados de las Placas
 
 Una vez concluido el diseño y ruteo de las PCB, se mandaron a fabricar de manera profesional ambas tarjetas del robot: la **barra de sensores** y el **módulo principal** (placa base / chasis). En esta sección se documentan las placas recibidas y el ensamble final del vehículo.
 
-### 6.1. Barra de Sensores
+### 7.1. Barra de Sensores
 
 La barra de sensores se fabricó en una PCB de doble capa con máscara antisoldante negra y serigrafía blanca. Su forma en "T" permite extender el arreglo de sensores hacia el frente del robot, mientras que la sección central concentra la electrónica de multiplexación y el conector hacia la placa principal.
 
@@ -501,7 +584,7 @@ La barra de sensores se fabricó en una PCB de doble capa con máscara antisolda
 *   **Barrenos de montaje:** Dos barrenos en los extremos para fijar la barra a los soportes del chasis.
 
 ![Barra de sensores - cara superior](img/siguelineas/fotos_placas/Imagen1.jpg){ width="800" }
-*Figura 6.1.1: Cara superior de la barra de sensores fabricada, con las huellas de las resistencias R1 – R32, del multiplexor U17 y del conector J1.*
+*Figura 7.1.1: Cara superior de la barra de sensores fabricada, con las huellas de las resistencias R1 – R32, del multiplexor U17 y del conector J1.*
 
 <br><br>
 
@@ -511,11 +594,11 @@ La barra de sensores se fabricó en una PCB de doble capa con máscara antisolda
 *   La separación reducida entre sensores aprovecha el encapsulado compacto del QRE1113 para obtener una mayor resolución en el cálculo de la posición de la línea.
 
 ![Barra de sensores - cara inferior](img/siguelineas/fotos_placas/Imagen2.jpg){ width="800" }
-*Figura 6.1.2: Cara inferior de la barra de sensores con las huellas de los 16 sensores QRE1113 (U1 – U16) alineados hacia la pista.*
+*Figura 7.1.2: Cara inferior de la barra de sensores con las huellas de los 16 sensores QRE1113 (U1 – U16) alineados hacia la pista.*
 
 <br><br>
 
-### 6.2. Módulo Principal (Placa Base / Chasis)
+### 7.2. Módulo Principal (Placa Base / Chasis)
 
 El módulo principal cumple la doble función de tarjeta electrónica y chasis estructural del robot, siguiendo el criterio de ligereza descrito en la sección 3.2. En la placa fabricada se identifican los siguientes bloques:
 
@@ -523,6 +606,7 @@ El módulo principal cumple la doble función de tarjeta electrónica y chasis e
 | :--- | :--- | :--- |
 | **Etapa de potencia** | U1, U2, U3, U9 | Cuatro medios puentes BTN9960LV (dos por motor) que forman los puentes H del motor izquierdo y derecho. |
 | **Red de desacoplo** | C1 – C28, C6, C18, C33 | Capacitores cerámicos y electrolíticos de 220 µF para filtrar el ruido de conmutación y dar reserva de corriente a los motores. |
+| **Turbina (ESC)** | U5 | Huella para el controlador electrónico de velocidad (ESC) Favourite LittleBee 30A que alimenta el motor brushless de la turbina. |
 | **Microcontrolador** | U6 | Huella para el módulo ESP32-C6 Super Mini. |
 | **Regulación** | 5 (huella de 4 pines) | Módulo step-down HW-613 que genera el voltaje lógico a partir de la batería. |
 | **Alimentación** | J1 (+ / −) | Entrada de la batería LiPo. |
@@ -532,31 +616,31 @@ El módulo principal cumple la doble función de tarjeta electrónica y chasis e
 | **Montaje de motores** | Pads laterales | Pads de soldadura para fijar los soportes de los motores a ambos lados de la placa. |
 
 ![Módulo principal sin componentes](img/siguelineas/fotos_placas/Imagen3.jpg){ width="800" }
-*Figura 6.2.1: Módulo principal fabricado, antes de soldar componentes. Se observan las huellas de los cuatro BTN9960LV, la huella del ESP32-C6 (U6), la abertura central para la turbina y los pads laterales de los motores.*
+*Figura 7.2.1: Módulo principal fabricado, antes de soldar componentes. Se observan las huellas de los cuatro BTN9960LV, la huella del ESP32-C6 (U6), la abertura central para la turbina y los pads laterales de los motores.*
 
 <br><br>
 
-### 6.3. Ensamble Final del Robot
+### 7.3. Ensamble Final del Robot
 
 Con ambas placas soldadas, se realizó el ensamble mecánico y eléctrico del robot:
 
 *   **Unión entre placas:** La barra de sensores se fija al módulo principal mediante dos largueros impresos en 3D (PLA rojo) atornillados a los barrenos de montaje, manteniendo la barra adelantada respecto al eje de las ruedas para anticipar las curvas.
-*   **Tracción:** Dos motores tipo Mabuchi 180 modificados con un arreglo de engranes, sujetos a la placa con cinchos y con llantas de alto agarre en cada extremo (ver sección 6.4).
-*   **Turbina de succión:** Turbina centrífuga impresa en 3D con un motor brushless, colocada sobre la abertura central de la placa (ver sección 6.5).
+*   **Tracción:** Dos motores tipo Mabuchi 180 modificados con un arreglo de engranes, sujetos a la placa con cinchos y con llantas de alto agarre en cada extremo (ver sección 7.4).
+*   **Turbina de succión:** Turbina centrífuga impresa en 3D con un motor brushless, colocada sobre la abertura central de la placa (ver sección 7.5).
 *   **Electrónica soldada:** ESP32-C6 Super Mini, los cuatro BTN9960LV, los capacitores electrolíticos de 220 µF / 35 V, el módulo regulador step-down y el conector de batería.
 *   **Barra de sensores:** Multiplexor 74HC4067 soldado y tira de pines en J1 para la conexión con el módulo principal.
 
 ![Robot ensamblado - vista superior](img/siguelineas/fotos_placas/Imagen4.jpg){ width="800" }
-*Figura 6.3.1: Vista superior del robot siguelíneas ensamblado: barra de sensores unida al módulo principal mediante largueros impresos en 3D, motores laterales y turbina central.*
+*Figura 7.3.1: Vista superior del robot siguelíneas ensamblado: barra de sensores unida al módulo principal mediante largueros impresos en 3D, motores laterales y turbina central.*
 
 <br><br>
 
 ![Robot ensamblado - vista en perspectiva](img/siguelineas/fotos_placas/Imagen5.jpg){ width="800" }
-*Figura 6.3.2: Vista en perspectiva del robot ensamblado, donde se aprecian los motores con caja reductora, el soporte de la turbina y la electrónica de potencia soldada.*
+*Figura 7.3.2: Vista en perspectiva del robot ensamblado, donde se aprecian los motores con caja reductora, el soporte de la turbina y la electrónica de potencia soldada.*
 
 <br><br>
 
-### 6.4. Sistema de Tracción: Motores Mabuchi 180 Modificados
+### 7.4. Sistema de Tracción: Motores Mabuchi 180 Modificados
 
 Para la tracción se utilizó un par de **motores tipo Mabuchi 180 modificados con un arreglo de engranes**, adquiridos en la tienda mexicana especializada en robótica de competencia **Ingeniero Maker** ([Par de motores tipo Mabuchi con arreglo de engranes para seguidor de línea](https://www.ingenieromaker.com/product-page/par-de-motores-tipo-mabuchi-com-arreglo-de-engranes-para-seguidor-de-l%C3%ADnea)).
 
@@ -565,16 +649,16 @@ Para la tracción se utilizó un par de **motores tipo Mabuchi 180 modificados c
 *   **Soporte:** Cada motor trae una placa de montaje que sostiene el eje de la llanta y mantiene alineados el piñón y el engrane.
 
 ![Motor Mabuchi 180 con arreglo de engranes - vista superior](img/siguelineas/fotos_placas/Imagen6.jpg){ width="500" }
-*Figura 6.4.1: Vista superior del motor Mabuchi 180 modificado. Se aprecia el piñón de latón en el eje del motor transmitiendo el movimiento al engrane blanco unido a la llanta, y los cinchos que sujetan el motor a la placa.*
+*Figura 7.4.1: Vista superior del motor Mabuchi 180 modificado. Se aprecia el piñón de latón en el eje del motor transmitiendo el movimiento al engrane blanco unido a la llanta, y los cinchos que sujetan el motor a la placa.*
 
 <br><br>
 
 ![Motor Mabuchi 180 - vista frontal](img/siguelineas/fotos_placas/Imagen7.jpg){ width="400" }
-*Figura 6.4.2: Vista frontal del conjunto motor–llanta, mostrando la placa de montaje del motor y la llanta de hule.*
+*Figura 7.4.2: Vista frontal del conjunto motor–llanta, mostrando la placa de montaje del motor y la llanta de hule.*
 
 <br><br>
 
-#### 6.4.1. Posicionamiento de los Motores (Referencia de Diseño)
+#### 7.4.1. Posicionamiento de los Motores (Referencia de Diseño)
 
 Para definir cómo y dónde colocar los motores en el módulo principal, nos inspiramos en la placa **LFLotus** de Ingeniero Maker. En esa placa los motores no se atornillan, sino que se **sujetan directamente a la PCB con cinchos** que pasan a través de ranuras en los extremos laterales de la tarjeta. Replicamos esa misma idea en nuestro diseño: en los extremos del módulo principal se dejaron los pads y ranuras necesarios para que cada motor quede apretado con cinchos. Esto tiene varias ventajas:
 
@@ -583,11 +667,11 @@ Para definir cómo y dónde colocar los motores en el módulo principal, nos ins
 *   **Centro de masa bajo:** El motor queda pegado al plano de la placa, cerca de la pista.
 
 ![Placa LFLotus de Ingeniero Maker](img/siguelineas/fotos_placas/Imagen8.jpg){ width="800" }
-*Figura 6.4.3: Placa LFLotus de Ingeniero Maker, usada como referencia para el posicionamiento y sujeción de los motores con cinchos (imagen: Ingeniero Maker).*
+*Figura 7.4.3: Placa LFLotus de Ingeniero Maker, usada como referencia para el posicionamiento y sujeción de los motores con cinchos (imagen: Ingeniero Maker).*
 
 <br><br>
 
-### 6.5. Turbina Centrífuga Impresa en 3D
+### 7.5. Turbina Centrífuga Impresa en 3D
 
 La turbina de succión que genera el *downforce* (sección 5.8) se fabricó completamente con **impresión 3D**. Las piezas se prepararon en el laminador **Bambu Studio** para una impresora **Bambu Lab A1 mini** con boquilla de 0.6 mm y altura de capa de 0.3 mm. El ensamble se compone de:
 
@@ -597,16 +681,16 @@ La turbina de succión que genera el *downforce* (sección 5.8) se fabricó comp
 *   **Cuatro separadores hexagonales:** Columnas que unen la base con el soporte en cruz y dejan el espacio para el impulsor.
 
 ![Turbina en Bambu Studio](img/siguelineas/fotos_placas/Imagen9.jpg){ width="800" }
-*Figura 6.5.1: Piezas de la turbina centrífuga preparadas en Bambu Studio: separadores, impulsor, base con abertura y soporte en cruz para el motor.*
+*Figura 7.5.1: Piezas de la turbina centrífuga preparadas en Bambu Studio: separadores, impulsor, base con abertura y soporte en cruz para el motor.*
 
 <br><br>
 
 ![Turbina montada](img/siguelineas/fotos_placas/Imagen10.jpg){ width="400" }
-*Figura 6.5.2: Turbina centrífuga impresa en PLA rojo y montada sobre el módulo principal con su motor brushless.*
+*Figura 7.5.2: Turbina centrífuga impresa en PLA rojo y montada sobre el módulo principal con su motor brushless.*
 
 <br><br>
 
-### 6.6. Componente Faltante: Módulo de Arranque Remoto
+### 7.6. Componente Faltante: Módulo de Arranque Remoto
 
 El único componente que no se pudo integrar fue el **módulo de arranque remoto**. En competencias oficiales de siguelíneas, el robot no se enciende con un botón, sino que el juez le da la orden de arranque con un control infrarrojo. Para esto se usan dos dispositivos de Ingeniero Maker:
 
@@ -616,9 +700,9 @@ El único componente que no se pudo integrar fue el **módulo de arranque remoto
 Al momento de armar el robot, el módulo de arranque estaba **agotado en todas las tiendas especializadas en siguelíneas**, por lo que no se pudo soldar a la placa. Sin embargo, **no es un componente esencial** para el funcionamiento: como el ESP32-C6 tiene Bluetooth integrado, el arranque del carrito se puede activar de forma inalámbrica por Bluetooth, además del botón de arranque S1 de la placa. El módulo podrá agregarse más adelante sin modificar la PCB.
 
 ![Remote Robot Trigger](img/siguelineas/fotos_placas/Imagen11.jpg){ width="500" }
-*Figura 6.6.1: Módulo Remote Robot Trigger de Ingeniero Maker, comparado con una moneda para mostrar su tamaño (imagen: Ingeniero Maker).*
+*Figura 7.6.1: Módulo Remote Robot Trigger de Ingeniero Maker, comparado con una moneda para mostrar su tamaño (imagen: Ingeniero Maker).*
 
 <br><br>
 
 ![Control de Juez](img/siguelineas/fotos_placas/Imagen12.jpg){ width="500" }
-*Figura 6.6.2: Control de juez infrarrojo para competencias de robótica de Ingeniero Maker (imagen: Ingeniero Maker).*
+*Figura 7.6.2: Control de juez infrarrojo para competencias de robótica de Ingeniero Maker (imagen: Ingeniero Maker).*

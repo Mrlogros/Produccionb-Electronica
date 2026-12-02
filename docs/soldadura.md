@@ -290,7 +290,7 @@ Los componentes de montaje superficial (SMD) no atraviesan la placa: se apoyan d
 
 ### 5.1. Paso 1: Sacar Solo el Componente que se va a Soldar
 
-Saco **única y exclusivamente** el componente que voy a soldar. Muchos componentes SMD tienen el mismo tamaño y el mismo aspecto aunque tengan valores diferentes: por ejemplo, una resistencia de 330 Ω y una de 4.7 kΩ en encapsulado 0805, o capacitores de 100 nF, 470 nF y 10 µF, que además **no traen ningún valor impreso**. Si se sacan varios a la vez es muy fácil confundirlos. Por eso es indispensable trabajar en un lugar ordenado y abrir una bolsa o tira de componentes a la vez.
+Saco **única y exclusivamente** el componente que voy a soldar. Muchos componentes SMD tienen el mismo tamaño y el mismo aspecto aunque tengan valores diferentes: por ejemplo, una resistencia de 330 Ω y una de 4.7 kΩ en encapsulado 0402, o capacitores de 100 nF, 470 nF y 10 µF, que además **no traen ningún valor impreso**. Si se sacan varios a la vez es muy fácil confundirlos. Por eso es indispensable trabajar en un lugar ordenado y abrir una bolsa o tira de componentes a la vez.
 
 ### 5.2. Paso 2: Verificar el Esquemático y el PCB
 

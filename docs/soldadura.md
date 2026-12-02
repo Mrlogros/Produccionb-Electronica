@@ -402,7 +402,7 @@ Con todas las terminales soldadas, aplico **alcohol isopropílico** sobre la zon
 
 ## 6. Videos de Demostración
 
-En los siguientes videos se muestra el proceso de soldadura aplicando el protocolo anterior. En el primero se explica el protocolo paso a paso, y en los demás se aplica en la práctica soldando resistencias 0402 de la barra de sensores.
+En los siguientes videos se muestra el proceso de soldadura aplicando el protocolo anterior. En el primero se explica el protocolo paso a paso, y en los demás se aplica en la práctica soldando los sensores QRE1113 y las resistencias 0402 de la barra de sensores.
 
 ### 6.1. Explicación del Protocolo: Soldando un Capacitor Electrolítico
 
@@ -414,7 +414,14 @@ En este video explico con palabras cada paso del protocolo mientras sueldo un ca
 
 <br>
 
-### 6.2. Demostración 1: Resistencias 0402 en la Barra de Sensores
+### 6.2. Demostración 1: Sensores QRE1113 en la Barra de Sensores
+
+En este video se sueldan los sensores QRE1113 de la barra. Se muestra:
+
+*   El **chaflán** del encapsulado que indica el pin 1 y la **marca en la PCB** (bolita blanca) que indica de qué lado debe quedar.
+*   Cómo **estañar la punta** del cautín y la **temperatura adecuada** para soldar.
+*   Cómo **aplicar el flux** con la jeringa.
+*   Cómo **limpiar** la zona después de soldar.
 
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:800px;">
 <iframe src="https://www.youtube.com/embed/Ms96rZHcziI" title="Demostración de soldadura 1" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

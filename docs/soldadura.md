@@ -274,3 +274,163 @@ Una buena unión tiene forma de **volcán o cono pequeño**, con superficie **br
 
 ![Cómo soldar y defectos comunes](img/soldadura/Imagen20.jpg){ width="400" }
 *Figura 4.2.1: Procedimiento de soldadura through-hole y comparación entre una unión perfecta y los defectos más comunes.*
+
+<br><br>
+
+---
+
+## 5. Protocolo de Soldadura SMD
+
+Los componentes de montaje superficial (SMD) no atraviesan la placa: se apoyan directamente sobre los pads de cobre. Son mucho más pequeños, por lo que la técnica cambia, pero los fundamentos de la sección 4 siguen aplicando. A continuación se describe el protocolo que yo sigo para soldar cada componente de las placas del siguelíneas.
+
+![Placas listas para soldar](img/soldadura/Imagen23.jpg){ width="700" }
+*Figura 5.1: Barra de sensores y módulo principal sobre el tapete, listos para comenzar a soldar.*
+
+<br><br>
+
+### 5.1. Paso 1: Sacar Solo el Componente que se va a Soldar
+
+Saco **única y exclusivamente** el componente que voy a soldar. Muchos componentes SMD tienen el mismo tamaño y el mismo aspecto aunque tengan valores diferentes: por ejemplo, una resistencia de 330 Ω y una de 4.7 kΩ en encapsulado 0805, o capacitores de 100 nF, 470 nF y 10 µF, que además **no traen ningún valor impreso**. Si se sacan varios a la vez es muy fácil confundirlos. Por eso es indispensable trabajar en un lugar ordenado y abrir una bolsa o tira de componentes a la vez.
+
+### 5.2. Paso 2: Verificar el Esquemático y el PCB
+
+Antes de soldar, reviso el **esquemático** y el **PCB** en Altium para confirmar qué componente va en cada huella y con qué valor. Por ejemplo, en la barra de sensores las resistencias impares (R1, R3, R5…) son de 330 Ω para los LED emisores y las pares (R2, R4, R6…) son de 4.7 kΩ para los fototransistores. Si se intercambian, el sensor no funciona.
+
+| Esquemático del módulo principal | PCB del módulo principal |
+| :---: | :---: |
+| ![Esquemático módulo principal](img/soldadura/Imagen25.jpg){ width="350" } | ![PCB módulo principal](img/soldadura/Imagen26.jpg){ width="350" } |
+
+*Figura 5.2.1: Esquemático y PCB del módulo principal en Altium. Al pasar el cursor sobre un componente, Altium muestra su designador, su valor y su huella (en este caso, C6 de 220 µF).*
+
+<br><br>
+
+| Esquemático de la barra de sensores | PCB de la barra de sensores |
+| :---: | :---: |
+| ![Esquemático barra de sensores](img/soldadura/Imagen28.jpg){ width="350" } | ![PCB barra de sensores](img/soldadura/Imagen27.jpg){ width="350" } |
+
+*Figura 5.2.2: Esquemático y PCB de la barra de sensores, usados para verificar la posición y el valor de cada resistencia y sensor.*
+
+<br><br>
+
+### 5.3. Paso 3: Revisar la Orientación del Componente
+
+!!! danger "Revisar la orientación es obligatorio"
+    Muchos componentes tienen **polaridad u orientación**: sensores, circuitos integrados, diodos, LED y capacitores electrolíticos. Si se sueldan al revés pueden provocar un **corto circuito**, dañarse o simplemente no funcionar.
+
+Tanto la huella en la placa como el componente físico tienen una **marca** que indica cómo se debe colocar. En el caso de los sensores QRE1113 de la barra:
+
+*   **En la huella:** Hay una **bolita blanca** en la serigrafía junto al pad del pin 1.
+*   **En el componente físico:** El encapsulado tiene un pequeño **chaflán** (esquina recortada) que señala el pin 1.
+
+Al soldar, el chaflán del sensor debe quedar del mismo lado que la bolita blanca de la huella.
+
+| Marca de orientación en la huella | Pin 1 en el datasheet (chaflán) |
+| :---: | :---: |
+| ![Bolita blanca en la huella](img/soldadura/Imagen29.jpg){ width="250" } | ![Datasheet QRE1113](img/soldadura/Imagen30.jpg){ width="350" } |
+
+*Figura 5.3.1: Bolita blanca de la serigrafía que marca el pin 1 en la huella de U16 (izquierda) y el diagrama del datasheet del QRE1113GR, donde se observa el chaflán junto al pin 1 (derecha).*
+
+<br><br>
+
+También se puede verificar la orientación en el **modelo 3D de la placa en Altium** (vista 3D con la tecla `3`), donde el chaflán del modelo debe coincidir con la marca de la huella. Aun así, **es mejor ir a la segura y revisar el datasheet** del fabricante, porque el modelo 3D puede estar mal colocado si la librería tiene un error.
+
+![Vista 3D de U16 en Altium](img/soldadura/Imagen31.jpg){ width="400" }
+*Figura 5.3.2: Modelo 3D del sensor U16 en Altium. El chaflán del encapsulado (esquina inferior izquierda) coincide con la bolita de la serigrafía que marca el pin 1.*
+
+<br><br>
+
+**Marcas de orientación más comunes:**
+
+| Componente | Marca en el componente | Marca en la huella |
+| :--- | :--- | :--- |
+| **Circuito integrado (SOIC, TSSOP)** | Punto grabado o muesca en un extremo | Punto o línea junto al pin 1 |
+| **Sensor QRE1113** | Chaflán en una esquina | Bolita blanca junto al pin 1 |
+| **Diodo / LED SMD** | Línea en el cátodo (o marca verde en LED) | Línea o símbolo en el lado del cátodo |
+| **Capacitor electrolítico** | Franja negra en el lado negativo (−) | Media luna sombreada o signo "+" |
+| **Capacitor cerámico / resistencia** | No tienen polaridad | — |
+
+#### Dónde Consultar Datasheets
+
+El **datasheet** es el documento oficial del fabricante con las dimensiones, el pinout, la marca del pin 1 y la temperatura máxima de soldadura de cada componente. Algunos sitios confiables para descargarlos son:
+
+*   **[Mouser](https://www.mouser.mx)** y **[Digi-Key](https://www.digikey.com.mx)**: Distribuidores oficiales; cada componente tiene su datasheet en la página del producto.
+*   **[LCSC](https://www.lcsc.com)**: Distribuidor asociado a JLCPCB, útil si las placas se mandan a fabricar ahí.
+*   **[Octopart](https://octopart.com)**: Buscador que compara distribuidores y enlaza los datasheets.
+*   **[AllDatasheet](https://www.alldatasheet.com)**: Archivo con datasheets de componentes antiguos o descontinuados.
+*   **Sitio del fabricante:** Por ejemplo, [onsemi](https://www.onsemi.com) para el QRE1113 (Fairchild ahora es parte de onsemi), [Infineon](https://www.infineon.com) para el BTN9960LV y [Texas Instruments](https://www.ti.com) para el CD74HC4067.
+
+### 5.4. Paso 4: Aplicar Flux
+
+Tomo la jeringa y dosifico una **pequeña cantidad de flux** sobre los pads, solo lo suficiente para cubrirlos. Con poco flux basta; el exceso solo deja más residuos que limpiar.
+
+![Aplicando flux con jeringa](img/soldadura/Imagen24.jpg){ width="400" }
+*Figura 5.4.1: Aplicación de flux con la jeringa sobre los pads de la barra de sensores, junto a un sensor QRE1113 ya colocado en U16.*
+
+<br><br>
+
+### 5.5. Paso 5: Estañar un Pad y Fijar el Componente
+
+1.  **Estañar la punta y un pad:** Pongo un poco de estaño en la punta del cautín y lo aplico sobre **uno solo** de los pads de la huella.
+2.  **Posicionar:** Con la **mano izquierda** tomo el componente con las pinzas y lo coloco alineado con sus pads (revisando la orientación). Con la **mano derecha** sostengo el cautín.
+3.  **Fijar un lado:** Toco con el cautín el pad estañado y la terminal del componente al mismo tiempo. El estaño se funde y el componente queda fijo de ese lado. Retiro el cautín sin mover las pinzas hasta que el estaño solidifique.
+4.  **Comprobar:** Con las pinzas reviso suavemente que el componente haya quedado firme.
+
+!!! tip "Calma y paciencia"
+    Hay que estar tranquilo, no temblar y tener paciencia ante todo. **Evitar calentar de más el pad o el componente:** si se calienta demasiado tiempo, el pad de cobre se puede **levantar** de la placa o el componente se puede **dañar**. Si algo no sale, es mejor retirar el cautín, dejar enfriar unos segundos y volver a intentar.
+
+### 5.6. Paso 6: Soldar el Otro Lado y Corregir
+
+1.  **Corregir la posición:** Si el componente quedó chueco, se vuelve a calentar el pad ya soldado y, manteniendo el cautín, se mueve **delicadamente** con las pinzas hasta que quede alineado.
+2.  **Soldar el otro lado:** Una vez alineado, se sueldan las terminales restantes, tocando con el cautín el pad y la terminal y añadiendo un poco de estaño.
+3.  **Revisar:** Verificar que no haya puentes entre pines; si los hay, se retiran con la malla desoldadora y un poco de flux.
+
+### 5.7. Paso 7: Limpiar
+
+Con todas las terminales soldadas, aplico **alcohol isopropílico** sobre la zona, tallo con el **cepillo o la brocha** para disolver los residuos de flux, limpio con un **paño** y dejo secar. ¡Listo, el componente queda soldado!
+
+### 5.8. Consejos Adicionales
+
+*   **Soldar de los componentes más bajos a los más altos:** Primero resistencias, capacitores y circuitos integrados; al final conectores, tiras de pines y capacitores electrolíticos. Así los componentes altos no estorban.
+*   **Integrados con muchos pines (como el multiplexor 74HC4067):** Se fijan primero **dos pines en esquinas opuestas** para que quede alineado; después se sueldan los demás. Si se forman puentes, se agrega flux y se retiran con la malla desoldadora.
+*   **Componentes con pad térmico debajo (como el BTN9960LV):** El pad central no se alcanza con el cautín, por lo que es mejor usar **pasta de estaño y la pistola de calor**: se unta la pasta en los pads, se coloca el componente y se calienta con aire de forma pareja hasta que la pasta se funda.
+*   **Revisar con lupa o con la cámara del celular:** Las uniones SMD son tan pequeñas que a simple vista es difícil detectar puentes o uniones frías.
+*   **Probar continuidad con el multímetro antes de energizar:** Verificar que no haya corto entre VCC y GND. Esto evita dañar componentes al conectar la batería por primera vez.
+
+<br><br>
+
+---
+
+## 6. Videos de Demostración
+
+En los siguientes videos se muestra el proceso de soldadura aplicando el protocolo anterior.
+
+### 6.1. Demostración 1
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:800px;">
+<iframe src="https://www.youtube.com/embed/Ms96rZHcziI" title="Demostración de soldadura 1" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<br>
+
+### 6.2. Demostración 2
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:800px;">
+<iframe src="https://www.youtube.com/embed/VPBE4bHYbAw" title="Demostración de soldadura 2" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<br>
+
+### 6.3. Demostración 3
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:800px;">
+<iframe src="https://www.youtube.com/embed/_inb8aToVH4" title="Demostración de soldadura 3" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<br>
+
+### 6.4. Demostración 4
+
+<div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;max-width:360px;">
+<iframe src="https://www.youtube.com/embed/WakzYnV31ps" title="Demostración de soldadura 4" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+

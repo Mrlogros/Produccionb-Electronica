@@ -1,6 +1,6 @@
-site_name: Diseño de PCB - Proyecto KiCad
-site_description: Documentación técnica del diseño y ruteo de circuito impreso.
-site_author: Tu Nombre
+site_name: Producción Electrónica - Bitácora de Diseño de PCB
+site_description: Documentación del diseño, simulación, fabricación y soldadura de circuitos impresos, y del proyecto robot siguelíneas.
+site_author: Carlos Alberto Vázquez Peraza y Luis Ernesto Tamez Velásquez
 
 repo_url: https://github.com/Mrlogros/Produccionb-Electronica
 repo_name: Mrlogros/Produccionb-Electronica
@@ -32,6 +32,7 @@ theme:
     - navigation.tabs 
     - navigation.tabs.sticky
     - navigation.top
+    - navigation.footer
     - toc.integrate
     - content.code.copy
   # 2. Paleta de colores con alto contraste

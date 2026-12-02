@@ -100,11 +100,27 @@ Si apenas estás comenzando, te recomendamos ver el primer episodio del curso **
     
     ---
     
-    Próximamente: Integración y flujo de trabajo utilizando el entorno profesional de Altium.
+    Flujo de trabajo profesional en Altium Designer: librerías, esquemático, ruteo, reglas de diseño y archivos de manufactura.
     
     [Ver documentación ➔](altium.md)
 
--   📚 **[6. Recursos y Referencias](recursos.md)**
+-   🔥 **[6. Técnicas de Soldadura](soldadura.md)**
+    
+    ---
+    
+    Seguridad, herramientas y materiales, cuidado de la punta del cautín y protocolo paso a paso para soldar componentes SMD, con videos de demostración.
+    
+    [Ver documentación ➔](soldadura.md)
+
+-   <img src="img/siguelineas/fotos_placas/Imagen5.jpg" width="35" align="left" style="margin-right: 15px; margin-top: 5px; border-radius: 6px;"> **[7. Proyecto Siguelíneas](siguelineas.md)**
+    
+    ---
+    
+    Investigación, selección de componentes, diseño en Altium, fabricación y ensamble de nuestro robot siguelíneas velocista.
+    
+    [Ver proyecto ➔](siguelineas.md)
+
+-   📚 **[8. Recursos y Referencias](recursos.md)**
     
     ---
     

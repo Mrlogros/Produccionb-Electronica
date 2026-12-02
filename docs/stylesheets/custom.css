@@ -267,3 +267,53 @@ h1 {
 .expandable-sidebar:hover .expand-indicator {
     display: none;
 }
+
+/* =========================================
+   FLECHAS DE LA BARRA DE PESTAÑAS
+   ========================================= */
+.md-tabs .md-grid.tabs-con-flechas {
+    position: relative;
+}
+.md-tabs__list {
+    position: relative;
+}
+.tabs-flecha {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3rem;
+    border: 0;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, color 0.2s ease;
+}
+.tabs-flecha--izq {
+    left: 0;
+    text-align: left;
+    padding-left: 0.5rem;
+    background: linear-gradient(to right, var(--md-primary-fg-color) 50%, transparent);
+}
+.tabs-flecha--der {
+    right: 0;
+    text-align: right;
+    padding-right: 0.5rem;
+    background: linear-gradient(to left, var(--md-primary-fg-color) 50%, transparent);
+}
+.tabs-puede-izq .tabs-flecha--izq,
+.tabs-puede-der .tabs-flecha--der {
+    opacity: 1;
+    pointer-events: auto;
+    animation: flecha-pulso 1.6s ease-in-out 3;
+}
+.tabs-flecha:hover {
+    color: var(--md-accent-fg-color);
+}
+@keyframes flecha-pulso {
+    0%, 100% { text-shadow: none; }
+    50% { text-shadow: 0 0 8px rgba(255, 255, 255, 0.9); }
+}

@@ -68,3 +68,6 @@ markdown_extensions:
 # Aquí llamamos a nuestro archivo de estilos personalizados
 extra_css:
   - stylesheets/custom.css
+
+extra_javascript:
+  - javascripts/tabs-arrows.js

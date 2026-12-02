@@ -480,3 +480,76 @@ Para operar el motor brushless de la turbina se requiere un variador electrónic
 
 ![ESC EMAX](img/siguelineas/fotos_materiales/Imagen32.jpg)
 *Figura 5.8.2: Controlador ESC ultracompacto EMAX Bullet 20A.*
+
+<br><br>
+
+---
+
+## 6. Fabricación y Resultados de las Placas
+
+Una vez concluido el diseño y ruteo de las PCB, se mandaron a fabricar de manera profesional ambas tarjetas del robot: la **barra de sensores** y el **módulo principal** (placa base / chasis). En esta sección se documentan las placas recibidas y el ensamble final del vehículo.
+
+### 6.1. Barra de Sensores
+
+La barra de sensores se fabricó en una PCB de doble capa con máscara antisoldante negra y serigrafía blanca. Su forma en "T" permite extender el arreglo de sensores hacia el frente del robot, mientras que la sección central concentra la electrónica de multiplexación y el conector hacia la placa principal.
+
+**Cara superior (componentes de acondicionamiento):**
+
+*   **R1 – R32:** Huellas de las 32 resistencias SMD del arreglo (una resistencia limitadora de 330 Ω para el LED emisor y una resistencia de carga de 4.7 kΩ para el fototransistor de cada uno de los 16 sensores).
+*   **U17:** Huella del multiplexor analógico 74HC4067 de 16 canales, encargado de reducir las 16 señales a una sola entrada analógica del ESP32-C6.
+*   **J1:** Conector de 8 pines que lleva la alimentación, la señal analógica multiplexada y las líneas de selección S0 – S3 hacia el módulo principal.
+*   **Barrenos de montaje:** Dos barrenos en los extremos para fijar la barra a los soportes del chasis.
+
+![Barra de sensores - cara superior](img/siguelineas/fotos_placas/Imagen1.jpg){ width="800" }
+*Figura 6.1.1: Cara superior de la barra de sensores fabricada, con las huellas de las resistencias R1 – R32, del multiplexor U17 y del conector J1.*
+
+<br><br>
+
+**Cara inferior (sensores reflectivos):**
+
+*   **U1 – U16:** Huellas de los 16 sensores reflectivos QRE1113 en formato SMD. Se colocan en la cara inferior para que queden orientados directamente hacia la pista, a una distancia corta y constante del suelo.
+*   La separación reducida entre sensores aprovecha el encapsulado compacto del QRE1113 para obtener una mayor resolución en el cálculo de la posición de la línea.
+
+![Barra de sensores - cara inferior](img/siguelineas/fotos_placas/Imagen2.jpg){ width="800" }
+*Figura 6.1.2: Cara inferior de la barra de sensores con las huellas de los 16 sensores QRE1113 (U1 – U16) alineados hacia la pista.*
+
+<br><br>
+
+### 6.2. Módulo Principal (Placa Base / Chasis)
+
+El módulo principal cumple la doble función de tarjeta electrónica y chasis estructural del robot, siguiendo el criterio de ligereza descrito en la sección 3.2. En la placa fabricada se identifican los siguientes bloques:
+
+| Bloque | Referencia en serigrafía | Función |
+| :--- | :--- | :--- |
+| **Etapa de potencia** | U1, U2, U3, U9 | Cuatro medios puentes BTN9960LV (dos por motor) que forman los puentes H del motor izquierdo y derecho. |
+| **Red de desacoplo** | C1 – C28, C6, C18, C33 | Capacitores cerámicos y electrolíticos de 220 µF para filtrar el ruido de conmutación y dar reserva de corriente a los motores. |
+| **Microcontrolador** | U6 | Huella para el módulo ESP32-C6 Super Mini. |
+| **Regulación** | 5 (huella de 4 pines) | Módulo step-down HW-613 que genera el voltaje lógico a partir de la batería. |
+| **Alimentación** | J1 (+ / −) | Entrada de la batería LiPo. |
+| **Conexión a la barra** | J2 | Conector de 8 pines hacia la barra de sensores. |
+| **Interfaz de usuario** | S1, DS1, DS2, J3, J5 | Botón de arranque (pull-down), LEDs indicadores y conectores auxiliares. |
+| **Turbina** | Abertura circular central | Hueco para la turbina de succión que genera el *downforce*. |
+| **Montaje de motores** | Pads laterales | Pads de soldadura para fijar los soportes de los motores a ambos lados de la placa. |
+
+![Módulo principal sin componentes](img/siguelineas/fotos_placas/Imagen3.jpg){ width="800" }
+*Figura 6.2.1: Módulo principal fabricado, antes de soldar componentes. Se observan las huellas de los cuatro BTN9960LV, la huella del ESP32-C6 (U6), la abertura central para la turbina y los pads laterales de los motores.*
+
+<br><br>
+
+### 6.3. Ensamble Final del Robot
+
+Con ambas placas soldadas, se realizó el ensamble mecánico y eléctrico del robot:
+
+*   **Unión entre placas:** La barra de sensores se fija al módulo principal mediante dos largueros impresos en 3D (PLA rojo) atornillados a los barrenos de montaje, manteniendo la barra adelantada respecto al eje de las ruedas para anticipar las curvas.
+*   **Tracción:** Dos motores con caja reductora sujetos a la placa con cinchos, con llantas de alto agarre en cada extremo.
+*   **Turbina de succión:** Motor brushless montado sobre un soporte impreso en 3D, colocado sobre la abertura central de la placa.
+*   **Electrónica soldada:** ESP32-C6 Super Mini, los cuatro BTN9960LV, los capacitores electrolíticos de 220 µF / 35 V, el módulo regulador step-down y el conector de batería.
+*   **Barra de sensores:** Multiplexor 74HC4067 soldado y tira de pines en J1 para la conexión con el módulo principal.
+
+![Robot ensamblado - vista superior](img/siguelineas/fotos_placas/Imagen4.jpg){ width="800" }
+*Figura 6.3.1: Vista superior del robot siguelíneas ensamblado: barra de sensores unida al módulo principal mediante largueros impresos en 3D, motores laterales y turbina central.*
+
+<br><br>
+
+![Robot ensamblado - vista en perspectiva](img/siguelineas/fotos_placas/Imagen5.jpg){ width="800" }
+*Figura 6.3.2: Vista en perspectiva del robot ensamblado, donde se aprecian los motores con caja reductora, el soporte de la turbina y la electrónica de potencia soldada.*

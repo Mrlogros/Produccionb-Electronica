@@ -25,7 +25,14 @@
         b.title = d[2];
         b.setAttribute("aria-label", d[2]);
         b.addEventListener("click", function () {
-          list.scrollBy({ left: d[3] * list.clientWidth * 0.6, behavior: "smooth" });
+          var destino = Math.max(0, Math.min(list.scrollWidth - list.clientWidth,
+            list.scrollLeft + d[3] * list.clientWidth * 0.6));
+          list.scrollTo({ left: destino, behavior: "smooth" });
+          // Respaldo por si el navegador no anima el desplazamiento
+          setTimeout(function () {
+            if (Math.abs(list.scrollLeft - destino) > 2) list.scrollLeft = destino;
+            actualizar();
+          }, 450);
         });
         grid.appendChild(b);
       });

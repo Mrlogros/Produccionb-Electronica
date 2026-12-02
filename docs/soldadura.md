@@ -33,6 +33,13 @@ Una opción muy accesible es el extractor de la marca **YIHUA**, que se puede co
 
 <br><br>
 
+En mi espacio de trabajo uso el **YIHUA 948D-Q I**. Lo coloco justo enfrente del área donde sueldo, del lado contrario a mi cara, de forma que el humo se vaya directo al filtro y no pase por donde respiro.
+
+![Extractor YIHUA 948D-Q I en mi espacio de trabajo](img/soldadura/Imagen15.jpg){ width="350" }
+*Figura 1.2.1: Extractor YIHUA 948D-Q I posicionado frente al tapete para absorber el humo antes de que llegue a la cara.*
+
+<br><br>
+
 ### 1.3. Tapete para Soldar y Orden
 
 Si es posible, conviene adquirir un **tapete de silicón para soldar** ([link del tapete](https://es.aliexpress.com/item/1005011859450083.html)). Sus ventajas son:
@@ -45,6 +52,11 @@ Mantener el área ordenada es tan importante como la técnica: los componentes S
 
 ![Tapete de silicón para soldar](img/soldadura/Imagen2.jpg){ width="450" }
 *Figura 1.3: Tapete de silicón con compartimentos para organizar herramientas y componentes.*
+
+<br><br>
+
+![Mi espacio de trabajo listo para soldar](img/soldadura/Imagen12.jpg){ width="700" }
+*Figura 1.3.1: Mi espacio de trabajo listo para soldar: tapete de silicón limpio, pistola de calor en su lugar y el extractor de humo a un lado.*
 
 <br><br>
 
@@ -140,3 +152,125 @@ Son un poco caros, pero rinden mucho: el limpiador en aerosol lo he tenido por *
 
 ![Productos de limpieza Steren](img/soldadura/Imagen11.jpg){ width="400" }
 *Figura 2.5.1: Limpiador en aerosol y alcohol isopropílico de Steren para limpiar la placa después de soldar.*
+
+<br><br>
+
+---
+
+## 3. Estación de Soldadura y Cuidado de la Punta
+
+### 3.1. Estación de Soldadura YIHUA 902D IV
+
+Afortunadamente cuento con una **estación de soldadura YIHUA 902D IV**, que es un equipo "2 en 1":
+
+*   **Cautín (lado *Soldering*):** Con control digital de temperatura. En la foto se ve trabajando a **361 °C**, una temperatura adecuada para la soldadura Sn63Pb37 (que funde a 183 °C).
+*   **Pistola de calor (lado *SMD Rework*):** Modelo R108Y. Sopla aire caliente a temperatura controlada y es la herramienta principal para soldar y desoldar componentes SMD con pasta de estaño. La perilla central regula el flujo de aire (1 a 8).
+*   **Memorias CH1, CH2 y CH3:** Botones para guardar temperaturas predefinidas en cada herramienta y cambiar rápido entre ellas.
+
+![Estación YIHUA 902D IV](img/soldadura/Imagen13.jpg){ width="550" }
+*Figura 3.1.1: Estación de soldadura YIHUA 902D IV con pistola de calor R108Y (izquierda) y cautín ajustado a 361 °C (derecha).*
+
+<br><br>
+
+### 3.2. Puntas del Cautín
+
+La estación utiliza puntas como las de la Figura 3.2.1 (tipo T12). En este tipo de puntas, el elemento calefactor y el sensor de temperatura van integrados dentro de la misma punta, por lo que **se calientan muy rápido** y el tiempo de espera es mínimo. Además, recuperan la temperatura casi al instante después de cada unión. A mi parecer son las mejores.
+
+Existen diferentes formas de punta: cónicas finas para componentes SMD pequeños, de cincel (planas) para pads grandes o conectores, y de bisel para arrastrar soldadura sobre varios pines.
+
+![Puntas tipo T12](img/soldadura/Imagen14.jpg){ width="400" }
+*Figura 3.2.1: Juego de puntas tipo T12 con diferentes formas para cada tipo de trabajo.*
+
+<br><br>
+
+### 3.3. Base del Cautín: Esponja y Fibra Metálica
+
+La base del cautín incluye dos elementos para limpiar la punta mientras se trabaja:
+
+*   **Esponja de celulosa:** Se usa **húmeda, no empapada**. Al pasar la punta caliente por la esponja se retiran los restos de estaño y flux quemado.
+*   **Fibra metálica (de latón):** Limpia la punta sin enfriarla, a diferencia de la esponja húmeda, que provoca un pequeño choque térmico. Es la opción más recomendable para el uso continuo.
+
+| Base del cautín con esponja y fibra metálica | Limpiador de fibra metálica |
+| :---: | :---: |
+| ![Base del cautín](img/soldadura/Imagen16.jpg){ width="250" } | ![Limpiador de fibra de latón](img/soldadura/Imagen17.jpg){ width="250" } |
+
+*Figura 3.3.1: Base del cautín con esponja de celulosa y fibra metálica (izquierda) y un limpiador de fibra de latón independiente (derecha).*
+
+<br><br>
+
+### 3.4. Regenerador de Puntas
+
+Otro artículo muy útil es el **regenerador de puntas** (también llamado *tip tinner*). Yo no cuento con uno, pero lo he utilizado y la verdad es de mucha utilidad y muy accesible. Es una pasta que combina estaño con un agente limpiador; sirve para recuperar puntas que se pusieron **negras u oxidadas**, que ya no aceptan el estaño.
+
+**Cómo usarlo:**
+
+1.  Calentar la punta entre 300 y 360 °C.
+2.  Introducir la punta en la pasta y frotarla girándola unos 3 segundos.
+3.  Limpiar la punta en la esponja húmeda o en la fibra metálica.
+4.  Repetir si es necesario, hasta que la punta quede brillante y plateada.
+
+| Regenerador de puntas (antes y después) | Pasos para regenerar la punta |
+| :---: | :---: |
+| ![Regenerador de puntas](img/soldadura/Imagen18.jpg){ width="300" } | ![Pasos de regeneración](img/soldadura/Imagen19.jpg){ width="300" } |
+
+*Figura 3.4.1: Regenerador de puntas y el procedimiento para recuperar una punta oxidada.*
+
+<br><br>
+
+### 3.5. Lo que NO se Debe Hacer
+
+!!! failure "No meter el cautín en el frasco de flux"
+    Es un error muy común sumergir la punta del cautín directamente en el frasco de flux. No se debe hacer por varias razones:
+
+    *   **Se contamina el flux:** La punta arrastra restos de estaño, óxido y suciedad que se quedan en el frasco y arruinan todo el flux.
+    *   **El flux se quema:** A más de 300 °C el flux se carboniza al instante. Genera mucho humo y deja una costra negra en la punta en lugar de limpiarla.
+    *   **Se desperdicia:** El calor degrada el flux que rodea la punta aunque no se use.
+
+    **Lo correcto:** Aplicar el flux **sobre el pad o el componente** (con la jeringa) y después calentar con el cautín o la pistola de calor.
+
+**Otros consejos importantes:**
+
+*   **No llevar el estaño "cargado" en la punta hasta la unión.** El flux del estaño se evapora en el camino y la unión queda fría y opaca. Lo correcto es calentar el pad y la terminal, y acercar el estaño a la unión.
+*   **No subir la temperatura de más.** Una temperatura excesiva oxida rápido la punta, quema el flux antes de que actúe y puede despegar los pads de cobre de la placa.
+*   **No dejar la punta sucia ni seca al guardar el cautín.** Antes de apagarlo hay que dejarle una capa de estaño en la punta; esto la protege de la oxidación.
+*   **No limar ni lijar la punta.** Las puntas tienen un recubrimiento de hierro que, si se raspa, hace que la punta se desgaste en poco tiempo.
+*   **No hacer palanca ni presionar fuerte con la punta.** El calor es lo que suelda, no la presión; presionar solo daña la punta y los pads.
+*   **No soplar la unión para enfriarla** ni mover el componente mientras el estaño se solidifica, porque se forma una unión fría.
+
+<br><br>
+
+---
+
+## 4. Fundamentos: Cómo Hacer una Buena Soldadura (Through-Hole)
+
+Antes de pasar a los componentes SMD, es importante dominar la técnica básica con componentes de **agujero pasante (through-hole, THT)**, como las tiras de pines y los conectores de nuestras placas. Los componentes SMD se sueldan de forma diferente (con pasta de estaño y aire caliente), pero los fundamentos son los mismos: **calentar bien las dos superficies, usar la cantidad justa de estaño y dejar enfriar sin mover nada.**
+
+### 4.1. Pasos Básicos
+
+1.  **Calentar el pad y la terminal:** Apoyar la punta del cautín de forma que toque al mismo tiempo el pad de cobre y la terminal del componente, durante 2 a 3 segundos.
+2.  **Añadir el estaño:** Acercar el alambre de soldadura al punto de unión (del lado contrario a la punta), no directamente al cautín. El estaño debe fundirse por el calor del pad y la terminal.
+3.  **Seguir calentando:** Mantener la punta 1 a 2 segundos más para que el estaño se distribuya y "moje" todo el pad. Después retirar primero el estaño y luego el cautín.
+4.  **Dejar enfriar:** No soplar ni mover el componente hasta que el estaño se solidifique.
+
+| Posición del cautín y el estaño | Pasos básicos para soldar |
+| :---: | :---: |
+| ![Posición correcta](img/soldadura/Imagen22.jpg){ width="250" } | ![Pasos básicos](img/soldadura/Imagen21.jpg){ width="300" } |
+
+*Figura 4.1.1: Posición correcta del cautín (tocando pad y terminal) y del alambre de soldadura, junto con los cuatro pasos básicos.*
+
+<br><br>
+
+### 4.2. Cómo Identificar una Buena Soldadura
+
+Una buena unión tiene forma de **volcán o cono pequeño**, con superficie **brillante y lisa**, que cubre todo el pad y sube por la terminal. Los defectos más comunes son:
+
+| Defecto | Cómo se ve | Causa |
+| :--- | :--- | :--- |
+| **Exceso de estaño** | Una bola grande que tapa la terminal | Se aplicó demasiado alambre |
+| **Falta de estaño** | El pad no queda cubierto por completo | Se retiró el estaño demasiado pronto |
+| **Unión fría** | Opaca, granulada, sin adherirse bien | El pad no se calentó lo suficiente o se movió al enfriar |
+| **Exceso de calor** | Pad oscuro, flux quemado, pad despegado | Demasiada temperatura o tiempo |
+| **Puente (corto)** | El estaño une dos pads vecinos | Exceso de estaño; se corrige con la malla desoldadora |
+
+![Cómo soldar y defectos comunes](img/soldadura/Imagen20.jpg){ width="400" }
+*Figura 4.2.1: Procedimiento de soldadura through-hole y comparación entre una unión perfecta y los defectos más comunes.*

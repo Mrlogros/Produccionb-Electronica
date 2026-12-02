@@ -139,6 +139,24 @@ Además se tiene a la mano un **cepillo de dientes** (para tallar los residuos m
 
 <br><br>
 
+#### Cómo Usar la Malla Desoldadora
+
+La malla que utilizo es una **Wick CP-2515** de **2.5 mm de ancho** y 1.5 m de largo, de bajo residuo y libre de plomo (RoHS). Para usarla correctamente:
+
+1.  **Elegir una punta del ancho de la malla.** Si la punta es muy pequeña no calienta la malla lo suficiente; si es muy grande puede calentar y dañar las uniones vecinas. Lo ideal es una punta de cincel del mismo ancho que la malla.
+2.  **Agregar un poco de flux** sobre el estaño que se quiere retirar (la malla trae flux, pero se agota rápido).
+3.  **Colocar la malla sobre el estaño** y presionar encima con la punta del cautín durante 2 a 3 segundos. El estaño se funde y el cobre lo absorbe por capilaridad.
+4.  **Retirar la malla y el cautín al mismo tiempo**, sin arrastrar, para que la malla no se quede pegada a la placa.
+5.  **Cortar la parte usada.** La sección que ya absorbió estaño se pone plateada y ya no sirve; se corta con unas pinzas para la siguiente vez.
+
+| Malla desoldadora Wick CP-2515 | Tamaño correcto de la punta |
+| :---: | :---: |
+| ![Malla desoldadora](img/soldadura/Imagen39.jpg){ width="250" } | ![Tamaño de la punta respecto a la malla](img/soldadura/Imagen38.jpg){ width="350" } |
+
+*Figura 2.4.2: Malla desoldadora de 2.5 mm de ancho; se observa la punta ya usada con estaño absorbido (izquierda). Comparación del tamaño de la punta del cautín respecto al ancho de la malla (derecha).*
+
+<br><br>
+
 ### 2.5. Limpieza: Alcohol Isopropílico
 
 Una vez soldada la pieza, es muy importante **limpiar la placa** para quitar los residuos de flux. Estos residuos pueden ser pegajosos, atraer polvo y, con el tiempo, generar corrosión o pequeñas fugas de corriente entre pistas.
@@ -349,6 +367,48 @@ También se puede verificar la orientación en el **modelo 3D de la placa en Alt
 | **Capacitor electrolítico** | Franja negra en el lado negativo (−) | Media luna sombreada o signo "+" |
 | **Capacitor cerámico / resistencia** | No tienen polaridad | — |
 
+#### Ejemplo 1: LED SMD
+
+Los LED solo encienden cuando la corriente circula del **ánodo (+)** al **cátodo (−)**. Si se sueldan al revés simplemente no encienden. En el componente, el cátodo se identifica con una **marca verde** (o una línea) en el cuerpo, y en la huella de la PCB con una **línea en la serigrafía** junto al pad del cátodo, como la que se ve junto a DS1 y DS2 en el módulo principal.
+
+| Marca del cátodo en LED SMD | Huellas de DS1 y DS2 en Altium |
+| :---: | :---: |
+| ![Polaridad de LED SMD](img/soldadura/Imagen36.jpg){ width="380" } | ![LED DS1 y DS2 en Altium](img/soldadura/Imagen32.jpg){ width="280" } |
+
+*Figura 5.3.3: Marcas del cátodo en distintos encapsulados de LED SMD (izquierda) y huellas de los LED DS1 y DS2 en el módulo principal, con la línea de serigrafía que indica el lado del cátodo (derecha).*
+
+<br><br>
+
+#### Ejemplo 2: Capacitores Electrolíticos
+
+Los capacitores electrolíticos, como los de **220 µF / 35 V** del módulo principal, son **polarizados** y es en los que más cuidado hay que tener:
+
+*   **En el componente:** El lado **negativo (−)** se marca con una franja de color en el cuerpo (en los SMD, la parte superior de la tapa tiene media luna oscura del lado negativo).
+*   **En la huella:** La serigrafía indica la polaridad con un signo **"+"** o con una zona sombreada. Hay que revisar en la huella de Altium y en el datasheet cuál de los dos lados marca, porque la convención cambia entre librerías.
+*   **¿Qué pasa si se pone al revés?** El dieléctrico interno se degrada, el capacitor se **calienta**, se **infla** y puede llegar a **reventar** o tener fugas de electrolito, sobre todo con los 12 V de la batería del robot. Además, el circuito pierde el filtrado y los drivers de los motores quedan expuestos a picos de voltaje.
+
+#### Comprobar la Polaridad con el Multímetro
+
+Si hay duda sobre la orientación de un LED o un diodo, se puede comprobar **antes y después de soldar** con el multímetro en la **función de diodo/continuidad** (en mi caso, un multímetro DT9205A+):
+
+1.  **Verificar que el multímetro funcione:** Al unir las puntas, la pantalla marca un valor cercano a cero (**.001**) y suena el zumbador; con las puntas separadas marca **"1."**, que significa circuito abierto.
+2.  **Medir el LED:** Se coloca la punta **roja en el ánodo** y la **negra en el cátodo**. Si está bien orientado, el LED **enciende ligeramente** y el multímetro muestra su voltaje de encendido. Si se invierten las puntas, no enciende y la pantalla marca "1.".
+
+En la Figura 5.3.5 se comprueba el LED DS1 ya soldado en el módulo principal: al colocar las puntas en la orientación correcta, el LED enciende en azul.
+
+| Puntas unidas: continuidad | Puntas separadas: circuito abierto |
+| :---: | :---: |
+| ![Multímetro marcando continuidad](img/soldadura/Imagen34.jpg){ width="250" } | ![Multímetro marcando circuito abierto](img/soldadura/Imagen35.jpg){ width="250" } |
+
+*Figura 5.3.4: Multímetro DT9205A+ en la función de diodo/continuidad. Con las puntas unidas marca .001 (continuidad) y con las puntas separadas marca "1." (circuito abierto).*
+
+<br><br>
+
+![Prueba del LED DS1 con el multímetro](img/soldadura/Imagen33.jpg){ width="350" }
+*Figura 5.3.5: Comprobación del LED DS1 en el módulo principal con el multímetro en modo diodo: con la punta roja en el ánodo y la negra en el cátodo, el LED enciende, confirmando que se soldó con la orientación correcta.*
+
+<br><br>
+
 #### Dónde Consultar Datasheets
 
 El **datasheet** es el documento oficial del fabricante con las dimensiones, el pinout, la marca del pin 1 y la temperatura máxima de soldadura de cada componente. Algunos sitios confiables para descargarlos son:
@@ -377,6 +437,15 @@ Tomo la jeringa y dosifico una **pequeña cantidad de flux** sobre los pads, sol
 
 !!! tip "Calma y paciencia"
     Hay que estar tranquilo, no temblar y tener paciencia ante todo. **Evitar calentar de más el pad o el componente:** si se calienta demasiado tiempo, el pad de cobre se puede **levantar** de la placa o el componente se puede **dañar**. Si algo no sale, es mejor retirar el cautín, dejar enfriar unos segundos y volver a intentar.
+
+!!! example "Error real: pad levantado por exceso de calor"
+    En una de mis placas mantuve el cautín demasiado tiempo sobre un pad de la huella U5 (el ESC de la turbina) y **el pad se despegó** de la placa. El pad de cobre está pegado a la fibra de vidrio con un adhesivo que se debilita con el calor; si se calienta de más o se hace palanca con la punta, el cobre se levanta y puede romper la pista que lo conecta.
+
+    Cuando esto pasa, la reparación es complicada: hay que raspar la máscara de la pista más cercana y unirla con un pequeño puente de alambre, o reemplazar la placa. Por eso es mejor aplicar calor en intervalos cortos y usar suficiente flux para que el estaño fluya rápido.
+
+    ![Pad levantado por exceso de calor](img/soldadura/Imagen37.jpg){ width="300" }
+
+    *Figura 5.5.1: Pad de la huella U5 dañado por exceso de calor. Se compara con el pad de al lado, que quedó en buen estado.*
 
 ### 5.6. Paso 6: Soldar el Otro Lado y Corregir
 
